@@ -124,10 +124,14 @@ RSpec.describe Admin::ImpersonateController do
     it "succeeds and logs the impersonation" do
       post "/admin/impersonate.json", params: { username_or_email: user.username }
 
-      delete "/admin/impersonate"
+      delete "/admin/impersonate.json"
 
       expect(response.status).to eq(200)
       expect(session[:current_user_id]).to eq(admin.id)
+      expect(UserHistory.last).to have_attributes(
+        action: UserHistory.actions[:stop_impersonating],
+        acting_user_id: admin.id,
+      )
     end
 
     it "does nothing and returns success if not impersonating" do

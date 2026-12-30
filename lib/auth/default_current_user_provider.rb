@@ -38,7 +38,7 @@ class Auth::DefaultCurrentUserProvider
   API_KEY_ENV = "_DISCOURSE_API"
   SCOPED_API_KEY_ENV = "_DISCOURSE_SCOPED_API"
   USER_API_KEY_ENV = "_DISCOURSE_USER_API"
-  AUTHENTICATED_ENV = "_DISCOURSE_AUTHENTICATED"
+  SCOPED_KEY_USER_ENV = "_DISCOURSE_SCOPED_KEY_USER"
   TOKEN_COOKIE = ENV["DISCOURSE_TOKEN_COOKIE"] || "_t"
   PATH_INFO = "PATH_INFO"
   COOKIE_ATTEMPTS_PER_MIN = 10
@@ -151,9 +151,10 @@ class Auth::DefaultCurrentUserProvider
   def current_user
     return @env[CURRENT_USER_KEY] if @env.key?(CURRENT_USER_KEY)
 
-    user, scoped_keys = @env[AUTHENTICATED_ENV] ||= user_and_scoped_keys
+    user, scoped_keys = @env[SCOPED_KEY_USER_ENV] || user_and_scoped_keys
     return @env[CURRENT_USER_KEY] = user if scoped_keys.empty?
 
+    @env[SCOPED_KEY_USER_ENV] = [user, scoped_keys]
     raise Discourse::InvalidAccess if !block_given? || !scoped_keys.all? { |key| yield key }
     user
   end
