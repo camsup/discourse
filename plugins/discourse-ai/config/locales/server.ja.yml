@@ -204,6 +204,8 @@ ja:
       catalog_names:
         delete_category: "カテゴリを削除する"
         list_categories: "カテゴリをリスト表示"
+        read: "トピックを読み取る"
+        search: "検索"
         list_tags: "タグをリスト"
       presets:
         browse_web_jina:
@@ -470,6 +472,7 @@ ja:
         setting_context: "サイト設定のコンテキストを検索"
         schema: "データベーススキーマを検索"
         search_settings: "サイト設定を検索中"
+        discourse_create_user: "ユーザーを作成"
         dall_e: "画像を生成"
         search_meta_discourse: "Discourse Meta を検索"
         javascript_evaluator: "JavaScript を評価"

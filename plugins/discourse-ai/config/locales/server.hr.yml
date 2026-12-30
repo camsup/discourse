@@ -10,6 +10,8 @@ hr:
       yaxis: "Datum"
   discourse_ai:
     tools:
+      catalog_names:
+        search: "Pretraživanje"
       presets:
         image_generation_custom:
           name: "Posebna"

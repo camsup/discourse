@@ -10,6 +10,8 @@ bs_BA:
       yaxis: "Datum"
   discourse_ai:
     tools:
+      catalog_names:
+        search: "Pretraži"
       presets:
         image_generation_custom:
           name: "Custom"

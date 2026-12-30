@@ -220,6 +220,8 @@ tr_TR:
         delete_category: "Kategoriyi sil"
         edit_category: "Kategoriyi güncelle"
         list_categories: "Kategorileri listele"
+        read: "Konuyu oku"
+        search: "Ara"
         list_tags: "Etiketleri listele"
       presets:
         browse_web_jina:
@@ -573,6 +575,7 @@ tr_TR:
         setting_context: "Site ayarı bağlamına bak"
         schema: "Veri tabanı şemasına bakın"
         search_settings: "Site ayarları aranıyor"
+        discourse_create_user: "Kullanıcı oluştur"
         dall_e: "Görüntü oluştur"
         search_meta_discourse: "Meta Discourse'ta arama yapın"
         javascript_evaluator: "JavaScript'i değerlendirin"

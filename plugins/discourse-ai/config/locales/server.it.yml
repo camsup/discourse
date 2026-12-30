@@ -175,6 +175,8 @@ it:
       custom_name: "%{name} (personalizzato)"
       catalog_names:
         list_categories: "Elenca le categorie"
+        read: "Leggi l'argomento"
+        search: "Cerca"
         list_tags: "Elenca le etichette"
       presets:
         browse_web_jina:
@@ -421,6 +423,7 @@ it:
         setting_context: "Cerca il contesto delle impostazioni del sito"
         schema: "Cerca lo schema del database"
         search_settings: "Ricerca nelle impostazioni del sito"
+        discourse_create_user: "Crea utente"
         dall_e: "Genera immagine"
         search_meta_discourse: "Cerca Meta Discourse"
         javascript_evaluator: "Valuta JavaScript"

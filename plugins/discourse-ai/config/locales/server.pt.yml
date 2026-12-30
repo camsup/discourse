@@ -19,6 +19,8 @@ pt:
       yaxis: "Data"
   discourse_ai:
     tools:
+      catalog_names:
+        search: "Procurar"
       presets:
         image_generation_custom:
           name: "Personalizar"

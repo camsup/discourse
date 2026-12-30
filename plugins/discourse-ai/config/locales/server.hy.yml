@@ -12,6 +12,8 @@ hy:
       title: "😐 Նեյտրալ"
   discourse_ai:
     tools:
+      catalog_names:
+        search: "Որոնում"
       presets:
         image_generation_custom:
           name: "Մասնավոր"

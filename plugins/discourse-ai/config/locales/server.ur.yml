@@ -21,6 +21,8 @@ ur:
         delete_category: "زمرہ مٹائیں"
         edit_category: "زمرہ اپ ڈیٹ کریں"
         list_categories: "زمرہ جات کی فہرست دیکھیں"
+        read: "موضوع پڑھیں"
+        search: "تلاش"
       presets:
         image_generation_custom:
           name: "اپنی مرضی کا"

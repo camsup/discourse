@@ -10,6 +10,8 @@ sl:
       yaxis: "Datum"
   discourse_ai:
     tools:
+      catalog_names:
+        search: "Išči"
       presets:
         image_generation_custom:
           name: "Po meri"

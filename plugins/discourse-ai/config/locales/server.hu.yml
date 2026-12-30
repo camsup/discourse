@@ -19,6 +19,7 @@ hu:
         create_category: "Kategória létrehozása"
         delete_category: "Kategória törlése"
         list_categories: "Kategóriák felsorolása"
+        search: "Keresés"
         list_tags: "Címkék felsorolása"
       presets:
         image_generation_custom:

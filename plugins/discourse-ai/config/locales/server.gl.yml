@@ -12,6 +12,8 @@ gl:
       title: "😐 Neutro"
   discourse_ai:
     tools:
+      catalog_names:
+        search: "Buscar"
       presets:
         image_generation_custom:
           name: "Personalizado"

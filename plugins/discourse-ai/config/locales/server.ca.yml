@@ -12,6 +12,8 @@ ca:
       title: "😐 Neutre"
   discourse_ai:
     tools:
+      catalog_names:
+        search: "Cerca"
       presets:
         image_generation_custom:
           name: "Personalitzat"

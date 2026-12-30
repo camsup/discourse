@@ -413,6 +413,9 @@ sv:
         delete_category: "Ta bort kategori"
         edit_category: "Uppdatera kategori"
         list_categories: "Visar kategorier"
+        read: "Läser ämne"
+        read_post: "Läs inlägg"
+        search: "Sök"
         list_tags: "Visar taggar"
         set_category_permissions: "Ställ in kategoribehörigheter"
       presets:
@@ -978,12 +981,27 @@ sv:
         read:
           read_private:
             name: "Läs privata ämnen"
+        discourse_read_topic_posts:
+          read_private:
+            name: "Läs privata inlägg"
         read_post:
           read_private:
             name: "Läs privata inlägg"
           max_invocations:
             name: "Högsta antal anrop"
             description: "Högsta antal gånger verktyget får köras under en och samma körning. Lämna tomt för obegränsat antal"
+        discourse_list_groups:
+          read_private:
+            name: "Läs privata inlägg"
+        discourse_get_group:
+          read_private:
+            name: "Läs privata inlägg"
+        discourse_list_group_members:
+          read_private:
+            name: "Läs privata inlägg"
+        discourse_list_group_posts:
+          read_private:
+            name: "Läs privata inlägg"
         discourse_get_post_replies:
           read_private:
             name: "Läs privata inlägg"
@@ -996,13 +1014,28 @@ sv:
         discourse_list_user_posts:
           read_private:
             name: "Läs privata inlägg"
+        discourse_list_user_actions:
+          read_private:
+            name: "Läs privata inlägg"
+        discourse_list_directory_items:
+          read_private:
+            name: "Läs privata inlägg"
         discourse_get_topic_view_stats:
+          read_private:
+            name: "Läs privata inlägg"
+        discourse_search_tag_groups:
           read_private:
             name: "Läs privata inlägg"
         discourse_list_latest_posts:
           read_private:
             name: "Läs privata inlägg"
         discourse_topic_list:
+          read_private:
+            name: "Läs privata inlägg"
+        discourse_filter_topics:
+          read_private:
+            name: "Läs privata inlägg"
+        discourse_search_posts:
           read_private:
             name: "Läs privata inlägg"
         search:
@@ -1041,7 +1074,6 @@ sv:
           name: "Kodkörning (leverantörsinbyggd)"
           help: "Låter modellen skriva och köra Python-kod i leverantörens sandlåda när agenten är låst till en Gemini-LLM som stöds."
       tool_summary:
-        load_admin_tools: "Läs in administrationsverktyg"
         theme_app_handoff: "Undersöker hur man skapar teman med en AI-app"
         install_popular_theme: "Installera tema"
         enable_mcp_theme_access: "Låt AI-appar skapa och redigera teman"
@@ -1101,6 +1133,7 @@ sv:
         read_site_setting: "Läs webbplatsinställning"
         list_upcoming_changes: "Visa kommande ändringar"
         list_mcp_activity: "Lista AI-agenternas aktivitet"
+        discourse_create_user: "Skapa botkonto"
         change_site_setting: "Ändra webbplatsinställning"
         generate_appearance_change: "Skapar färgpaletter"
         save_appearance_change: "Spara ändring av utseendet"
@@ -1115,7 +1148,6 @@ sv:
         researcher: "Undersöker"
         researcher_dry_run: "Förbereder undersökningen"
       tool_help:
-        load_admin_tools: "Läs in de administrationsverktyg som behövs för en begäran."
         theme_app_handoff: "Förklara hur AI-appar kan skapa och ändra teman via MCP-servern"
         install_popular_theme: "Installera ett färdigt tema från Discourse utan att göra det till standardtema"
         enable_mcp_theme_access: "Låt AI-appar skapa och redigera teman via MCP-servern"
@@ -1187,7 +1219,6 @@ sv:
         javascript_evaluator: "Kör JavaScript"
         researcher: "Undersök information om forumet med AI-boten"
       tool_description:
-        load_admin_tools: "Läser in administrationsverktyg"
         load_discourse_website_page: "Läste in sidan %{page_name} på Discourse-webbplatsen"
         read_artifact: "Läs en webbartefakt med AI-boten"
         view_image: "Granskade en bild som var tillgänglig i uppgiften"

@@ -34,6 +34,7 @@ el:
         delete_category: "Διαγραφή κατηγορίας"
         edit_category: "Ενημέρωση κατηγορίας"
         list_categories: "Λίστα κατηγοριών"
+        search: "Αναζήτηση"
         list_tags: "Λίστα ετικετών"
       presets:
         image_generation_custom:

@@ -189,6 +189,8 @@ he:
         create_category: "יצירת קטגוריה"
         delete_category: "מחיקת קטגוריה"
         list_categories: "הצגת קטגוריות"
+        read: "קריאת נושא"
+        search: "חיפוש"
         list_tags: "הצגת תגיות"
       presets:
         browse_web_jina:
@@ -452,6 +454,7 @@ he:
         setting_context: "חיפוש הקשר הגדרות אתר"
         schema: "חיפוש סכמת מסד נתונים"
         search_settings: "מתבצע חיפוש בהגדרות האתר"
+        discourse_create_user: "יצירת משתמש"
         dall_e: "יצירת תמונה"
         search_meta_discourse: "חיפוש ב־Meta Discrouse"
         javascript_evaluator: "שערוך JavaScript"

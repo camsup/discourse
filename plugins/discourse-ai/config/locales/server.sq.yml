@@ -7,6 +7,8 @@
 sq:
   discourse_ai:
     tools:
+      catalog_names:
+        search: "Kërko"
       presets:
         image_generation_custom:
           name: "Grupet e krijuara"

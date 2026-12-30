@@ -16,6 +16,7 @@ vi:
         create_category: "Tạo chuyên mục"
         delete_category: "Xóa chuyên mục"
         list_categories: "Danh sách chuyên mục"
+        search: "Tìm"
         list_tags: "Liệt kê các thẻ"
       presets:
         image_generation_custom:

@@ -9,6 +9,9 @@ be:
     emotion_neutral:
       title: "😐 нейтральны"
   discourse_ai:
+    tools:
+      catalog_names:
+        search: "Пошук"
     ai_bot:
       navigation:
         users:

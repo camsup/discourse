@@ -262,6 +262,8 @@ ar:
         delete_category: "احذف الفئة"
         edit_category: "حدِّث الفئة"
         list_categories: "إدراج الفئات"
+        read: "قراءة الموضوع"
+        search: "البحث"
         list_tags: "إدراج الوسوم"
       presets:
         browse_web_jina:
@@ -664,6 +666,7 @@ ar:
         schema: "البحث عن مخطط قاعدة البيانات"
         search_settings: "جارٍ البحث في إعدادات الموقع"
         read_site_setting: "قراءة إعداد الموقع"
+        discourse_create_user: "إنشاء مستخدم"
         change_site_setting: "تغيير إعداد الموقع"
         dall_e: "إنشاء صورة"
         search_meta_discourse: "البحث في Meta Discourse"

@@ -12,6 +12,8 @@ da:
       title: "😐 Neutral"
   discourse_ai:
     tools:
+      catalog_names:
+        search: "Søg"
       presets:
         image_generation_custom:
           name: "Tilpasset"

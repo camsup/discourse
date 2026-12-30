@@ -15,6 +15,7 @@ fa_IR:
       catalog_names:
         delete_category: "حذف دسته‌بندی"
         list_categories: "فهرست دسته‌بندی‌ها"
+        search: "جستجو"
         list_tags: "فهرست برچسب‌ها"
       presets:
         image_generation_custom:

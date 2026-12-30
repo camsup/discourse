@@ -176,6 +176,8 @@ sk:
       custom_name: "%{name} (vlastné)"
       catalog_names:
         list_categories: "Zoznam kategórií"
+        read: "Prečítať tému"
+        search: "Hľadať"
         list_tags: "Zoznam značiek"
       presets:
         browse_web_jina:
@@ -423,6 +425,7 @@ sk:
         setting_context: "Vyhľadanie kontextu nastavenia lokality"
         schema: "Vyhľadať schému databázy"
         search_settings: "Vyhľadávanie nastavení stránky"
+        discourse_create_user: "Vytvoriť používateľa"
         dall_e: "Generovať obrázok"
         search_meta_discourse: "Vyhľadávanie Meta Discourse"
         javascript_evaluator: "Vyhodnotenie JavaScriptu"

@@ -18,6 +18,8 @@ ug:
       catalog_names:
         delete_category: "سەھىپە ئۆچۈر"
         list_categories: "سەھىپە تىزىمىنى كۆرسەت"
+        read: "تېمىنى ئوقۇڭ"
+        search: "ئىزدە"
         list_tags: "بەلگە تىزىمىنى كۆرسىتىدۇ"
       presets:
         image_generation_custom:

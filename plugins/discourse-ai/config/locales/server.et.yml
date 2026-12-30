@@ -12,6 +12,8 @@ et:
       title: "😐 Neutraalne"
   discourse_ai:
     tools:
+      catalog_names:
+        search: "Otsi"
       presets:
         image_generation_custom:
           name: "Individuaalne"

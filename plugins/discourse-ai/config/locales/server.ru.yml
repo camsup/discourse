@@ -173,6 +173,7 @@ ru:
     ai_summary_backfill_maximum_topics_per_hour: "Количество сводок тем, создаваемых в фоновом режиме за час. Каждая локализованная краткая сводка учитывается в этом ограничении. Для включения {{setting:ai_summaries_for_crawlers}} значение должно быть больше 0."
     ai_bot_enabled: "Включить модуль AI-бота."
     ai_bot_show_model_name: "Показывать название модели в сообщениях AI-бота и его ответах в чате."
+    ai_tool_discovery_min_tokens: "Загружать инструменты ИИ-агента по требованию, когда их определения в сумме занимают не менее указанного количества токенов. Ниже этого порога все инструменты отправляются с каждым ответом, что избавляет от дополнительного шага загрузки инструмента. Чтобы всегда загружать инструменты по требованию, установите значение 0."
     ai_bot_enabled_llms: "LLM, доступные для выбора в разговорах с AI-ботом"
     ai_bot_enable_chat_warning: "Показывать предупреждение при начале чата в личных сообщениях. Текст можно изменить, отредактировав строку перевода: discourse_ai.ai_bot.pm_warning"
     ai_bot_allowed_groups: "Участники этих групп могут начинать разговоры на странице ИИ-разговоров, если они также состоят в одной из разрешённых групп агента. Эта настройка не распространяется на упоминания, личные сообщения и чат за пределами этой страницы. Анонимные пользователи не могут использовать бота; если добавить их в эту настройку, они смогут только просматривать страницу разговоров с ИИ-ботом, а при попытке задать вопрос им будет предложено войти."
@@ -448,21 +449,55 @@ ru:
       catalog_names:
         change_topic_category: "Изменить категорию темы"
         change_topic_tags: "Изменить теги темы"
+        search_tag_groups: "Искать группы тегов"
+        list_tag_groups: "Получить список групп тегов"
+        get_tag_group: "Получить группу тегов"
+        create_tag_group: "Создать группу тегов"
+        update_tag_group: "Обновить группу тегов"
+        delete_tag_group: "Удалить группу тегов"
         create_category: "Создать категорию"
         create_tag: "Создать тег"
         delete_category: "Удаление категории"
         get_review_queue_count: "Подсчитать элементы в очереди проверки"
         get_reviewable: "Получить элемент очереди проверки"
+        list_reviewable_topics: "Получить список тем в очереди проверки"
         get_post_revision: "Получить редакцию сообщения"
         get_user_moderation_summary: "Получить сводку модерации пользователя"
         edit_category: "Обновить категорию"
         edit_tag: "Обновить тег"
         find_category: "Найти категории"
+        list_groups: "Получить список групп"
+        get_group: "Получить группу"
+        list_group_members: "Получить список участников группы"
+        list_group_membership_requests: "Список запросов на членство в группе"
+        create_group: "Создать группу"
+        update_group: "Обновить группу"
+        delete_group: "Удалить группу"
+        manage_group_members: "Управлять участниками группы"
+        invite_group_members: "Пригласить участников в группу"
+        manage_group_owners: "Управлять владельцами группы"
+        manage_group_membership: "Управлять членством в группе"
+        handle_group_membership_request: "Обработать запрос на вступление в группу"
+        list_group_posts: "Получить список сообщений группы"
         get_category: "Получить настройки категории"
+        get_current_user: "Получить текущего пользователя"
+        list_bookmarks: "Список закладок"
+        list_notifications: "Список уведомлений"
+        get_draft: "Получить черновик"
+        list_private_messages: "Вывести список личных сообщений"
+        read_private_message: "Прочитать личное сообщение"
         get_user: "Получить пользователя"
         get_user_summary: "Получить сводку по пользователю"
         list_user_posts: "Список сообщений пользователя"
+        list_user_actions: "Список действий пользователя"
+        list_directory_items: "Получить список пользователей из каталога"
         get_setup_guide: "Получить руководство по настройке сайта"
+        list_reports: "Список отчётов"
+        get_report: "Получить отчёт"
+        list_site_settings: "Список настроек сайта"
+        list_user_accounts: "Список аккаунтов пользователей"
+        create_user_account: "Создать аккаунт пользователя"
+        manage_user_activation: "Управлять активацией пользователей"
         get_source_version: "Получить версию исходного кода"
         read_source: "Прочитать исходный код"
         search_source: "Искать в исходном коде"
@@ -474,10 +509,16 @@ ru:
         list_themes: "Список тем оформления"
         get_theme: "Получить тему оформления"
         list_categories: "Вывод списка категорий"
+        read: "Прочитать тему"
+        read_topic_posts: "Чтение сообщений темы"
+        read_post: "Прочитать сообщение"
         get_post_replies: "Получить ответы на сообщение"
         get_topic_view_stats: "Получить статистику просмотров темы"
         list_latest_posts: "Показать список последних сообщений"
         list_topics: "Список тем"
+        search: "Искать"
+        filter_topics: "Фильтрация тем"
+        search_posts: "Искать сообщения"
         list_tags: "Вывод списка тегов"
         set_category_permissions: "Задать права доступа к категории"
       presets:
@@ -710,6 +751,8 @@ ru:
         no_user_for_agent: "У выбранного ИИ-агента нет пользователя для разговора"
         target_unavailable: "Вы больше не можете отвечать в этом разговоре"
       reply_error: "Извините, похоже, наша система столкнулась с неожиданной проблемой при попытке ответить.\n\n[details='Сведения об ошибке']\n%{details}\n[/details]"
+      reply_incomplete: "Не удалось закончить этот ответ. Повторите попытку."
+      reply_truncated: "Этот ответ был прерван, так как достиг лимита вывода модели."
       tool_discovery_failed: "Мне не удалось завершить этот ответ с помощью доступных инструментов. Попробуйте ещё раз."
       context_preparation_error: "Мне не удалось безопасно подготовить этот разговор без потери истории (%{reason}). Повторите попытку. Если проблема сохраняется, начните новый разговор с нужным контекстом, сократите последний запрос или вывод инструмента либо используйте модель с бо́льшим контекстным окном."
       default_pm_prefix: "[Личное сообщение от AI-бота без названия]"
@@ -1056,6 +1099,10 @@ ru:
           read_private:
             name: "Читать приватные темы"
             description: "Включать темы, которые видит пользователь, отправивший запрос. Агент может использовать закрытые результаты в общих разговорах."
+        discourse_read_topic_posts:
+          read_private:
+            name: "Читать закрытые категории"
+            description: "Включать сообщения из категорий, доступных запрашивающему пользователю. Агент может использовать закрытые результаты в общих разговорах."
         read_post:
           read_private:
             name: "Читать личные сообщения"
@@ -1063,6 +1110,22 @@ ru:
           max_invocations:
             name: "Максимальное количество вызовов"
             description: "Максимальное количество запусков этого инструмента за один ход агента; оставьте поле пустым, чтобы не ограничивать"
+        discourse_list_groups:
+          read_private:
+            name: "Читать закрытые данные"
+            description: "Включать группы, которые может видеть запрашивающий пользователь. Агент может использовать закрытые результаты в общих разговорах."
+        discourse_get_group:
+          read_private:
+            name: "Читать закрытые данные"
+            description: "Включать группы, которые может видеть запрашивающий пользователь. Агент может использовать закрытые результаты в общих разговорах."
+        discourse_list_group_members:
+          read_private:
+            name: "Читать закрытые данные"
+            description: "Включать участников групп, которых запрашивающий пользователь имеет право видеть. Агент может использовать закрытые результаты в общих разговорах."
+        discourse_list_group_posts:
+          read_private:
+            name: "Читать закрытые данные"
+            description: "Включать сообщения, которые может видеть запрашивающий пользователь. Агент может использовать закрытые результаты в общих разговорах."
         discourse_get_post_replies:
           read_private:
             name: "Читать приватные темы"
@@ -1079,10 +1142,22 @@ ru:
           read_private:
             name: "Читать закрытые данные"
             description: "Включать сообщения, которые может видеть запрашивающий пользователь. Агент может использовать закрытые результаты в общих разговорах."
+        discourse_list_user_actions:
+          read_private:
+            name: "Читать приватные данные"
+            description: "Включать активность, которую видит автор запроса. Агент может использовать приватные результаты в общих разговорах."
+        discourse_list_directory_items:
+          read_private:
+            name: "Читать приватные данные"
+            description: "Выводить список каталога так, как его видит автор запроса. Агент может использовать приватные результаты в общих разговорах."
         discourse_get_topic_view_stats:
           read_private:
             name: "Читать приватные темы"
             description: "Включать количество просмотров тем, доступных запрашивающему. Агент может использовать приватные результаты в общих разговорах."
+        discourse_search_tag_groups:
+          read_private:
+            name: "Читать приватные"
+            description: "Включать группы тегов и теги, которые может видеть запрашивающий. Агент может использовать приватные результаты в общих разговорах."
         discourse_list_latest_posts:
           read_private:
             name: "Читать личные темы"
@@ -1091,6 +1166,14 @@ ru:
           read_private:
             name: "Читать закрытые данные"
             description: "Включать темы, которые может видеть запрашивающий пользователь. Агент может использовать закрытые результаты в общих разговорах."
+        discourse_filter_topics:
+          read_private:
+            name: "Читать закрытые"
+            description: "Включать темы, которые может видеть запрашивающий пользователь. Агент может использовать закрытые результаты в общих разговорах."
+        discourse_search_posts:
+          read_private:
+            name: "Читать закрытые"
+            description: "Включать сообщения из категорий, которые может видеть запрашивающий пользователь. Агент может использовать закрытые результаты в общих разговорах."
         search:
           search_private:
             name: "Поиск по приватным темам"
@@ -1128,7 +1211,6 @@ ru:
           name: "Выполнение кода (нативный)"
           help: "Позволяет модели писать и запускать код Python в песочнице поставщика, если для агента принудительно задана поддерживаемая LLM Gemini."
       tool_summary:
-        load_admin_tools: "Загрузить инструменты администрирования"
         tool_discovery: "Найти и загрузить инструменты"
         theme_app_handoff: "Проверка способов создания тем с помощью ИИ-приложения"
         connect_ai_app: "Проверка способа подключения ИИ-приложения"
@@ -1161,6 +1243,12 @@ ru:
         delete_topic: "Удалить тему"
         edit_post: "Редактировать пост"
         change_topic_tags: "Изменить теги темы"
+        discourse_search_tag_groups: "Искать группы тегов"
+        discourse_list_tag_groups: "Получить список групп тегов"
+        discourse_get_tag_group: "Получить группу тегов"
+        discourse_create_tag_group: "Создать группу тегов"
+        discourse_update_tag_group: "Обновить группу тегов"
+        discourse_delete_tag_group: "Удалить группу тегов"
         create_tag: "Создать тег"
         edit_tag: "Редактировать тег"
         create_category: "Создать категорию"
@@ -1172,17 +1260,39 @@ ru:
         set_slow_mode: "Установить замедленный режим"
         move_posts: "Переместить сообщения"
         grant_badge: "Выдать награду"
+        discourse_current_user_get: "Получение текущего пользователя"
         discourse_get_user: "Получить пользователя"
         discourse_get_user_summary: "Получить сводку пользователя"
         discourse_list_user_posts: "Вывести сообщения пользователя"
+        discourse_list_user_actions: "Получить список действий пользователя"
+        discourse_list_directory_items: "Получить список пользователей из каталога"
         list_reviewables: "Показать очередь проверки"
         discourse_get_review_queue_count: "Подсчитать элементы в очереди проверки"
         discourse_get_reviewable: "Получить элемент из очереди проверки"
+        discourse_list_reviewable_topics: "Список тем в очереди проверки"
         discourse_get_post_revision: "Получить редакцию сообщения"
         discourse_get_user_moderation_summary: "Получить сводку модерации пользователя"
         perform_reviewable_action: "Действие в очереди проверки"
         add_reviewable_note: "Добавить заметку в очередь проверки"
         assign: "Назначить тему"
+        discourse_list_groups: "Получить список групп"
+        discourse_get_group: "Получить группу"
+        discourse_list_group_members: "Получить список участников группы"
+        discourse_list_group_membership_requests: "Получить список запросов на членство в группе"
+        discourse_create_group: "Создать группу"
+        discourse_update_group: "Обновить группу"
+        discourse_delete_group: "Удалить группу"
+        discourse_manage_group_members: "Управлять участниками группы"
+        discourse_invite_group_members: "Пригласить участников в группу"
+        discourse_manage_group_owners: "Управлять владельцами группы"
+        discourse_manage_group_membership: "Управлять членством в группе"
+        discourse_handle_group_membership_request: "Обработать запрос на вступление в группу"
+        discourse_list_group_posts: "Получить список сообщений группы"
+        discourse_bookmark_list: "Список закладок"
+        discourse_notification_list: "Список уведомлений"
+        discourse_get_draft: "Получить черновик"
+        discourse_list_private_messages: "Список личных сообщений"
+        discourse_read_private_message: "Чтение личного сообщения"
         mark_as_solved: "Отметить как решённое"
         search: "Искать"
         tags: "Вывод списка тегов"
@@ -1192,11 +1302,14 @@ ru:
         image: "Сгенерировать изображение"
         google: "Искать в Google"
         read: "Прочитать тему"
+        discourse_read_topic_posts: "Чтение сообщений темы"
         read_post: "Прочитать сообщение"
         discourse_get_post_replies: "Получить ответы на сообщение"
         discourse_get_topic_view_stats: "Получить статистику просмотров темы"
         discourse_list_latest_posts: "Вывести список последних сообщений"
         discourse_topic_list: "Вывести темы"
+        discourse_filter_topics: "Фильтровать темы"
+        discourse_search_posts: "Искать сообщения"
         setting_context: "Поиск контекста настроек сайта"
         schema: "Найти схему базы данных"
         search_settings: "Поиск настроек сайта"
@@ -1205,6 +1318,12 @@ ru:
         list_upcoming_changes: "Показать список предстоящих изменений"
         list_mcp_activity: "Показать активность AI-агентов"
         discourse_get_setup_guide: "Получить руководство по настройке сайта"
+        discourse_list_reports: "Список отчётов"
+        discourse_get_report: "Получение отчёта"
+        discourse_list_site_settings: "Список настроек сайта"
+        discourse_list_users: "Показать список аккаунтов пользователей"
+        discourse_create_user: "Создать пользователя"
+        discourse_manage_user_activation: "Управление активацией пользователя"
         discourse_source_version: "Получить версию исходного кода"
         discourse_read_source: "Прочитать исходный код"
         discourse_search_source: "Искать в исходном коде"
@@ -1227,7 +1346,6 @@ ru:
         researcher: "Исследование"
         researcher_dry_run: "Подготовка исследования"
       tool_help:
-        load_admin_tools: "Загрузить инструменты администрирования, необходимые для запроса."
         tool_discovery: "Находит и загружает выбранные инструменты для текущего ответа."
         theme_app_handoff: "Объясняет, как создавать темы с помощью ИИ-приложения через MCP-сервер"
         connect_ai_app: "Объясняет, как подключить собственное ИИ-приложение к этому сайту через MCP-сервер"
@@ -1260,6 +1378,12 @@ ru:
         delete_topic: "Удаление темы"
         edit_post: "Изменить контент сообщения"
         change_topic_tags: "Редактирование тегов темы"
+        discourse_search_tag_groups: "Поиск групп тегов по названию с их видимыми тегами"
+        discourse_list_tag_groups: "Список групп тегов с их тегами и разрешениями"
+        discourse_get_tag_group: "Чтение тегов и разрешений одной группы тегов"
+        discourse_create_tag_group: "Создать группу тегов с её тегами и разрешениями"
+        discourse_update_tag_group: "Обновить название, теги или разрешения группы тегов"
+        discourse_delete_tag_group: "Удалить группу тегов"
         create_tag: "Создание нового тега"
         edit_tag: "Переименование тега или изменение его описания"
         create_category: "Создать новую категорию"
@@ -1271,17 +1395,39 @@ ru:
         set_slow_mode: "Включает или отключает замедленный режим в теме, при необходимости ограничивая круг тех, кто может отвечать, и показывая уведомление"
         move_posts: "Переместить сообщения в новую или существующую тему"
         grant_badge: "Назначение награды пользователю"
+        discourse_current_user_get: "Определить пользователя, которому помогает агент"
         discourse_get_user: "Читает профиль пользователя"
         discourse_get_user_summary: "Читает сводку активности пользователя"
         discourse_list_user_posts: "Выводит список тем и ответов пользователя"
+        discourse_list_user_actions: "Получить список действий пользователя, таких как лайки, ответы и упоминания"
+        discourse_list_directory_items: "Получить список пользователей из каталога пользователей со статистикой"
         list_reviewables: "Выводить список ожидающих элементов очереди проверки с необязательной фильтрацией"
         discourse_get_review_queue_count: "Подсчитывать ожидающие элементы в очереди проверки"
         discourse_get_reviewable: "Читать один элемент из очереди проверки"
+        discourse_list_reviewable_topics: "Выводит список тем с ожидающими элементами в очереди проверки"
         discourse_get_post_revision: "Читать одну редакцию сообщения"
         discourse_get_user_moderation_summary: "Читать историю модерации пользователя"
         perform_reviewable_action: "Выполнить действие с элементом очереди проверки"
         add_reviewable_note: "Добавить заметку к элементу очереди проверки"
         assign: "Назначить или отменить назначение темы пользователю или группе."
+        discourse_list_groups: "Получать список групп сайта"
+        discourse_get_group: "Читать подробности о группе"
+        discourse_list_group_members: "Получать список участников группы"
+        discourse_list_group_membership_requests: "Получить список ожидающих запросов на вступление в группу, которой вы управляете"
+        discourse_create_group: "Создать пользовательскую группу"
+        discourse_update_group: "Обновить настройки группы"
+        discourse_delete_group: "Удалить пользовательскую группу"
+        discourse_manage_group_members: "Добавить участников в группу или удалить их из неё"
+        discourse_invite_group_members: "Добавить или пригласить пользователей в группу по электронной почте"
+        discourse_manage_group_owners: "Добавить или удалить владельцев группы"
+        discourse_manage_group_membership: "Вступить в группу, покинуть её или запросить членство"
+        discourse_handle_group_membership_request: "Одобрить или отклонить запрос на вступление в группу"
+        discourse_list_group_posts: "Получать список последних сообщений участников группы"
+        discourse_bookmark_list: "Выводит список закладок"
+        discourse_notification_list: "Выводит список уведомлений"
+        discourse_get_draft: "Читает один из сохранённых черновиков"
+        discourse_list_private_messages: "Выводить список своих личных сообщений и сообщений своих групп"
+        discourse_read_private_message: "Читать личное сообщение, в котором вы участвуете"
         mark_as_solved: "Отметьте или снимите отметку с сообщения как с принятого решения."
         search: "Поиск по всем общедоступным темам на форуме"
         tags: "Вывод всех тегов на форуме"
@@ -1293,11 +1439,14 @@ ru:
         edit_image: "Редактировать изображение с помощью модели изображений OpenAI GPT"
         google: "Поиск в Google по запросу"
         read: "Читать общедоступную тему на форуме"
+        discourse_read_topic_posts: "Читать выбранные сообщения темы в заданном режиме"
         read_post: "Чтение одного конкретного сообщения на форуме"
         discourse_get_post_replies: "Получить ответы на сообщение или сообщения, на которые оно отвечает"
         discourse_get_topic_view_stats: "Получить количество просмотров темы по дням"
         discourse_list_latest_posts: "Вывод списка новейших сообщений на форуме"
         discourse_topic_list: "Выводит список последних тем на форуме"
+        discourse_filter_topics: "Фильтровать темы по запросу или просматривать популярные темы"
+        discourse_search_posts: "Искать сообщения по всему форуму"
         setting_context: "Поиск контекста настроек сайта"
         schema: "Найти схему базы данных"
         search_settings: "Поиск по настройкам сайта"
@@ -1306,6 +1455,12 @@ ru:
         list_upcoming_changes: "Выводит список доступных предстоящих изменений и их статус развёртывания"
         list_mcp_activity: "Показать список AI-агентов, подключённых через MCP, и их недавние действия"
         discourse_get_setup_guide: "Получить руководство по настройке этого сайта с его текущими настройками"
+        discourse_list_reports: "Выводит список отчётов администратора, которые можно открыть"
+        discourse_get_report: "Читать один отчёт администратора с датами и фильтрами"
+        discourse_list_site_settings: "Выводит список настроек сайта и их значений, скрывая секретные данные"
+        discourse_list_users: "Показать список аккаунтов пользователей для персонала"
+        discourse_create_user: "Создать аккаунт пользователя от имени администратора"
+        discourse_manage_user_activation: "Активировать, одобрить или деактивировать аккаунт пользователя"
         discourse_source_version: "Сообщает версию Discourse и редакцию Git этого сайта"
         discourse_read_source: "Прочитать файл исходного кода в установленной копии Discourse этого сайта"
         discourse_search_source: "Найти текст в файлах исходного кода Discourse этого сайта"
@@ -1325,7 +1480,6 @@ ru:
         javascript_evaluator: "Оценить JavaScript"
         researcher: "Исследовать информацию форума с помощью AI-бота"
       tool_description:
-        load_admin_tools: "Загрузка инструментов администрирования"
         tool_discovery: "Поиск и загрузка инструментов для этого ответа"
         load_discourse_website_page: "Загружена страница %{page_name} с официального сайта Discourse"
         read_artifact: "Прочитать веб-артефакт с помощью AI-бота"
@@ -1352,6 +1506,12 @@ ru:
         delete_topic: "Удаление темы %{topic_id} (удалено: %{deleted})"
         edit_post: "Редактирование поста %{post_id}"
         change_topic_tags: "Редактирование тегов по теме %{topic_id}: %{tags}"
+        discourse_search_tag_groups: "Выполнен поиск групп тегов"
+        discourse_list_tag_groups: "Получен список групп тегов"
+        discourse_get_tag_group: "Прочитана группа тегов %{tag_group_id}"
+        discourse_create_tag_group: "Создать группу тегов «%{name}»"
+        discourse_update_tag_group: "Обновить группу тегов %{tag_group_id}"
+        discourse_delete_tag_group: "Удалить группу тегов %{tag_group_id}"
         create_tag: "Создание тега «%{name}»"
         edit_tag: "Редактирование тега «%{name}» (%{fields})"
         create_category: "Создание категории «%{name}»"
@@ -1363,24 +1523,49 @@ ru:
         set_slow_mode: "Установка медленного режима для темы %{topic_id} (%{slow_mode_seconds}с)"
         move_posts: "Перемещение сообщений %{post_ids} из темы %{topic_id}"
         grant_badge: "Присвоение значка '%{badge_name}' пользователю %{username}"
+        discourse_current_user_get: "Определён пользователь, которому помогает агент"
         discourse_get_user: "Прочитан профиль пользователя %{username}"
         discourse_get_user_summary: "Прочитана сводка активности пользователя %{username}"
         discourse_list_user_posts: "Получен список сообщений пользователя %{username}"
+        discourse_list_user_actions: "Получен список действий пользователя %{username}"
+        discourse_list_directory_items: "Получен список пользователей из каталога"
         list_reviewables: "Получение списка элементов очереди проверки (тип: %{type})"
         discourse_get_review_queue_count: "Подсчитаны элементы в очереди проверки"
         discourse_get_reviewable: "Прочитан элемент очереди проверки %{reviewable_id}"
+        discourse_list_reviewable_topics: "Получен список тем в очереди проверки"
         discourse_get_post_revision: "Прочитана редакция сообщения %{post_id}"
         discourse_get_user_moderation_summary: "Прочитана история модерации пользователя %{username}"
         perform_reviewable_action: "Выполнение действия %{action} с проверяемым элементом %{reviewable_id}"
         add_reviewable_note: "Добавление заметки к проверяемому элементу %{reviewable_id}"
         assign: "Назначение темы %{topic_id} (назначено: %{assigned})"
+        discourse_list_groups: "Получен список групп"
+        discourse_get_group: "Прочитана группа"
+        discourse_list_group_members: "Получен список участников группы %{name}"
+        discourse_list_group_membership_requests: "Получен список запросов на вступление в группу «%{name}»"
+        discourse_create_group: "Создать группу «%{name}»"
+        discourse_update_group: "Обновить группу %{group_id}"
+        discourse_delete_group: "Удалить группу %{group_id}"
+        discourse_manage_group_members: "%{action}: участники группы %{group_id}"
+        discourse_invite_group_members: "Пригласить участников в группу %{group_id}"
+        discourse_manage_group_owners: "%{action}: владельцы группы %{group_id}"
+        discourse_manage_group_membership: "%{action}: группа %{group_id}"
+        discourse_handle_group_membership_request: "%{action}: запрос на вступление от пользователя '%{username}' в группу %{group_id}"
+        discourse_list_group_posts: "Получен список сообщений участников группы %{name}"
+        discourse_bookmark_list: "Выведен список закладок"
+        discourse_notification_list: "Выведен список уведомлений"
+        discourse_get_draft: "Чтение черновика %{draft_key}"
+        discourse_list_private_messages: "Получен список личных сообщений"
+        discourse_read_private_message: "Прочитано личное сообщение %{topic_id}"
         mark_as_solved: "Отмечаю сообщение %{post_id} как решенное (решено: %{solved})"
         read: "Чтение: <a href='%{url}'>%{title}</a>"
+        discourse_read_topic_posts: "Чтение выбранных сообщений темы"
         read_post: "Чтение сообщения: <a href='%{url}'>%{title}</a>"
         discourse_get_post_replies: "Получены ответы вокруг сообщения %{post_id}"
         discourse_get_topic_view_stats: "Получено количество просмотров по дням для темы %{topic_id}"
         discourse_list_latest_posts: "Выведен список новейших сообщений"
         discourse_topic_list: "Получен список последних тем"
+        discourse_filter_topics: "Отфильтрованные темы"
+        discourse_search_posts: "Найденные сообщения"
         time: "Время по часовому поясу %{timezone} — %{time}"
         summarize: "Получена сводка: <a href='%{url}'>%{title}</a>"
         set_topic_summary: "Задание итоговой краткой сводки по теме"
@@ -1448,6 +1633,12 @@ ru:
           other: "Найдено %{count} пункта назначения"
         read_site_setting: "Чтение настройки сайта %{setting_name}"
         discourse_get_setup_guide: "Прочитать руководство по настройке сайта"
+        discourse_list_reports: "Получен список отчётов администратора"
+        discourse_get_report: "Чтение отчёта «%{report_type}»"
+        discourse_list_site_settings: "Получен список настроек сайта"
+        discourse_list_users: "Список аккаунтов пользователей"
+        discourse_create_user: "Создание пользователя '%{username}'"
+        discourse_manage_user_activation: "Выполнение действия '%{action}' для пользователя '%{username}'"
         discourse_source_version: "Проверена версия Discourse на сайте"
         discourse_read_source: "Прочитан файл исходного кода: %{path}"
         discourse_search_source: "Выполнен поиск в исходном коде по запросу '%{query}'"
@@ -1724,12 +1915,45 @@ ru:
           not_allowed: "Просматривать активность ИИ-агентов могут только администраторы."
       mcp_tool:
         invalid_arguments: "Недопустимые аргументы инструмента: %{problems}"
+        private_conversation_required: "Этот инструмент можно использовать только в личном разговоре с ассистентом."
+        no_room: "В этом ответе не осталось места. Делайте меньше вызовов за раз."
+        approval_required: "Для выполнения этого действия требуется одобрение."
+        not_allowed: "Вам не разрешено запускать этот инструмент."
+        unavailable: "Этот инструмент недоступен на этом сайте."
       get_setup_guide:
         errors:
           not_allowed: "Читать руководство по настройке сайта могут только администраторы."
       get_source_version:
         errors:
           not_allowed: "Проверять версию исходного кода сайта могут только администраторы."
+      get_current_user:
+        errors:
+          not_allowed: "Нет пользователя, выполнившего вход, которого можно было бы определить."
+      get_draft:
+        errors:
+          private_message_draft: "Черновики личных сообщений недоступны ассистенту."
+      list_private_messages:
+        errors:
+          not_allowed: "Ассистент может выводить список только ваших личных сообщений и сообщений групп, в которых вы состоите."
+      list_reports:
+        errors:
+          not_allowed: "Просматривать список отчётов сайта может только персонал."
+      get_report:
+        errors:
+          not_allowed: "Читать отчёты может только персонал, а использовать кеш отчётов — только администраторы."
+          private_message_report: "Отчёты, которые могут показывать личные сообщения, недоступны ассистенту."
+      list_site_settings:
+        errors:
+          not_allowed: "Просматривать список настроек сайта могут только администраторы."
+      list_user_accounts:
+        errors:
+          not_allowed: "Просматривать список аккаунтов пользователей может только персонал."
+      create_user_account:
+        errors:
+          not_allowed: "Создавать аккаунты пользователей могут только администраторы."
+      manage_user_activation:
+        errors:
+          not_allowed: "Управлять активацией пользователей может только персонал."
       source:
         errors:
           not_allowed: "Читать исходный код сайта могут только администраторы."
@@ -1742,6 +1966,18 @@ ru:
       themes:
         errors:
           not_allowed: "Просматривать темы сайта могут только администраторы."
+      tag_groups:
+        errors:
+          not_allowed: "Читать настройки групп тегов может только персонал."
+          write_not_allowed: "Управлять группами тегов может только персонал."
+          unavailable: "На этом сайте теги отключены."
+      groups:
+        errors:
+          not_allowed: "Информация об этой группе недоступна агенту."
+          write_not_allowed: "Вам не разрешено управлять этой группой."
+      list_group_membership_requests:
+        errors:
+          not_allowed: "Запросы на членство в этой группе могут видеть только те, кто ею управляет."
       list_upcoming_changes:
         errors:
           not_allowed: "Просматривать предстоящие изменения могут только администраторы."

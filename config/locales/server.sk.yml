@@ -139,7 +139,6 @@ sk:
         out_of_sequence: "Migrácia '%{name}' je mimo poradia. Posledná migrácia pre túto tému mala číslo verzie %{current} , ktoré je vyššie ako nová migrácia."
         syntax_error: "Nepodarilo sa spustiť migráciu '%{name}', pretože obsahuje chybu syntaxe: %{error}"
         exceeded_memory_limit: "Migrácia '%{name}' zlyhala, pretože prekročila limit pamäte"
-        timed_out: "Časový limit migrácie „%{name}“ vypršal"
         no_exported_function: "Migrácia '%{name}' neexportuje funkciu na vykonanie migrácie"
         default_export_not_a_function: "Migrácia '%{name}' má predvolený export, ktorý nie je funkciou. Predvolený export musí byť funkcia, ktorá vykoná migráciu"
         no_returned_value: "Migrácia '%{name}' nevrátila žiadnu hodnotu (alebo vrátila nulovú alebo nedefinovanú). Musí vrátiť objekt Mapy"
@@ -1800,10 +1799,7 @@ sk:
     set_locale_from_accept_language_header: "Nastavenie jazyka rozhrania pre anonymných používateľov z jazykových hlavičiek ich webového prehliadača"
     set_locale_from_cookie: "Umožňuje nastavenie lokálneho jazyka anonymného používateľa prostredníctvom súboru cookie prehliadača \"locale\"."
     support_mixed_text_direction: "Podpora zmiešaných smerov textu zľava doprava a sprava doľava"
-    min_post_length: "Minimálna povolená dĺžka príspevku v znakoch (okrem osobných správ)"
-    min_first_post_length: "Minimálna povolená dĺžka prvého príspevku (tela témy) (okrem osobných správ)"
     prevent_uploads_only_posts: "Pri kontrole min. dĺžky príspevku nepočítajte s nahratím kódu markdown"
-    min_personal_message_post_length: "Minimálna povolená dĺžka príspevku v znakoch pre správy (prvý príspevok aj odpovede)"
     max_post_length: "Maximálny povolený počet znakov v príspevkoch"
     topic_featured_link_enabled: "Umožňuje používateľom priradiť prepojenie funkcie k ich témam. Po zapnutí môže byť k témam pripojený zvýraznený odkaz, ktorý je verejne viditeľný a ktorý možno upravovať, ak má používateľ dostatočné oprávnenia. Funkčný odkaz môže zvýšiť zrozumiteľnosť témy poskytnutím súvisiaceho dodatočného obsahu."
     show_topic_featured_link_in_digest: "Zobrazenie odkazu na tému v e-mailovej správe."
@@ -1927,7 +1923,6 @@ sk:
     moderators_change_post_ownership: "Povoliť moderátorom zmeniť vlastníctvo príspevku"
     cors_origins: "Povoľ prameňom/origins použitie cross-origin dotazov (CORS). Každý prameň/origin musí obsahovať http:// alebo https://. Aby ste umožnili CORS, systémové premenná DISCOURSE_ENABLE_CORS musí byť nastavená na true."
     blocked_ip_blocks: "Zoznam súkromných blokov IP, ktoré by Discourse nikdy nemal prehľadávať"
-    allowed_internal_hosts: "Zoznam interných hostiteľov, ktoré môže diskurz bezpečne prehľadávať na účely oneboxingu a iné účely"
     allowed_onebox_iframes: "Zoznam domén src iframe, ktoré sú povolené prostredníctvom vložených súborov Onebox. `*` povolí všetky predvolené motory Onebox."
     allowed_iframes: "Zoznam prefixov URL src iframe, ktoré môže diskurz Discourse bezpečne povoliť v príspevkoch. * možno použiť na porovnanie ľubovoľného počtu znakov, ktoré nie sú/."
     allowed_crawler_user_agents: "Používateľskí agenti webových prehľadávačov, ktorí by mali mať povolený prístup na stránku. POZOR! NASTAVENÍM TOHTO ZABLOKUJE VŠETKY PRÁZOVÉ STRÁNKY, KTORÉ TU NEJSÚ UVEDENÉ!"
@@ -3374,10 +3369,6 @@ sk:
     email_reject_screened_email:
       title: "E-mail odmietnutý pre zakázanú e-mailovú adresu"
       subject_template: "[%{email_prefix}] Problém s e-mailom -- Blokovaný e-mail"
-      text_body_template: |
-        Je nám ľúto, ale vaša e-mailová správa na adresu %{destination} (s názvom %{former_title}) nefungovala.
-
-        Vaša odpoveď bola odoslaná zo zablokovanej e-mailovej adresy. Skúste odoslať z inej e-mailovej adresy alebo [kontaktujte personál](%{base_url}/about).
     email_reject_not_allowed_email:
       title: "E-mail odmietnutý: Nepovolená e-mailová adresa"
       text_body_template: |

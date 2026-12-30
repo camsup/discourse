@@ -17,6 +17,7 @@ cs:
         create_category: "Vytvořit kategorii"
         delete_category: "Smazat kategorii"
         list_categories: "Přehled kategorií"
+        search: "Vyhledat"
         list_tags: "Seznam značek"
       presets:
         image_generation_custom:
