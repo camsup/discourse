@@ -12,6 +12,10 @@ RSpec.describe Auth::DefaultCurrentUserProvider do
     def cookie_jar
       @cookie_jar ||= ActionDispatch::Request.new(env).cookie_jar
     end
+
+    def current_user
+      super { true }
+    end
   end
 
   def provider(url, opts = nil)
@@ -776,6 +780,13 @@ RSpec.describe Auth::DefaultCurrentUserProvider do
         scopes: ["read"].map { |name| UserApiKeyScope.new(name: name) },
         user: user,
       )
+    end
+
+    it "does not reveal the user of the key until its scopes are checked" do
+      env = create_request_env(path: "/").merge("HTTP_USER_API_KEY" => api_key.key)
+      CurrentUser.lookup_from_env(env)
+
+      expect { described_class.new(env).current_user }.to raise_error(Discourse::InvalidAccess)
     end
 
     it "creates a new client if the client id changes" do

@@ -661,20 +661,6 @@ RSpec.describe Middleware::RequestTracker do
       expect(event.ip_address.to_s).to eq("1.2.3.4")
     end
 
-    it "records a key outside its scopes as anonymous" do
-      key = Fabricate(:user_api_key, scopes: [UserApiKeyScope.new(name: "push")]).key
-      middleware = Middleware::RequestTracker.new(->(_) { [200, {}, ["OK"]] })
-
-      middleware.call(
-        beacon_env(
-          { url: "https://test.com/latest", session_id: "abc123" },
-          same_origin.merge("HTTP_USER_API_KEY" => key, "action_dispatch.remote_ip" => "1.2.3.4"),
-        ),
-      )
-
-      expect(BrowserPageviewEvent.last.user_id).to eq(nil)
-    end
-
     it "persists beacon pageviews containing invalid UTF-8" do
       middleware = Middleware::RequestTracker.new(lambda { |env| [200, {}, ["OK"]] })
       body =

@@ -229,17 +229,6 @@ class ApiKey < ActiveRecord::Base
 
   alias_method :allow?, :request_allowed?
 
-  def ip_allowed?(env)
-    ips = effective_allowed_ips
-    return true if ips == :any
-    return false if ips.empty?
-
-    client = client_ip(env)
-    return false if client.nil?
-
-    ips.any? { |allowed| allowed.native.include?(client) }
-  end
-
   def expired?
     expires_at.present? && expires_at <= Time.current
   end
@@ -262,6 +251,17 @@ class ApiKey < ActiveRecord::Base
     # Avoid resolving the client IP for the out-of-the-box default.
     return :any if default.allows_any
     allowed_ips.present? ? allowed_ips + default.ips : default.ips
+  end
+
+  def ip_allowed?(env)
+    ips = effective_allowed_ips
+    return true if ips == :any
+    return false if ips.empty?
+
+    client = client_ip(env)
+    return false if client.nil?
+
+    ips.any? { |allowed| allowed.native.include?(client) }
   end
 
   # Deliberately not ActionDispatch's remote_ip, which takes X-Forwarded-For

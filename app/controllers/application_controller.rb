@@ -20,6 +20,8 @@ class ApplicationController < ActionController::Base
 
   serialization_scope :guardian
 
+  around_action :ensure_dont_cache_page
+  before_action :authorize_api_key
   protect_from_forgery
 
   # Default Rails 3.2 lets the request through with a blank session
@@ -34,9 +36,7 @@ class ApplicationController < ActionController::Base
     end
   end
 
-  around_action :ensure_dont_cache_page
   before_action :check_readonly_mode
-  before_action :enforce_api_key_scopes
   before_action :handle_theme
   before_action :set_current_user_for_logs
   before_action :set_mp_snapshot_fields
@@ -430,8 +430,10 @@ class ApplicationController < ActionController::Base
     end
   end
 
-  def enforce_api_key_scopes
-    ApiKeyAuthorization.enforce!(request.env)
+  def authorize_api_key
+    request.env[Auth::DefaultCurrentUserProvider::CURRENT_USER_KEY] = CurrentUser.lookup_from_env(
+      request.env,
+    )
   end
 
   def set_current_user_for_logs

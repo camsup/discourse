@@ -38,8 +38,7 @@ class Auth::DefaultCurrentUserProvider
   API_KEY_ENV = "_DISCOURSE_API"
   SCOPED_API_KEY_ENV = "_DISCOURSE_SCOPED_API"
   USER_API_KEY_ENV = "_DISCOURSE_USER_API"
-  AUTHENTICATED_KEYS_ENV = "_DISCOURSE_AUTHENTICATED_KEYS"
-  FAILED_LOOKUP_ENV = "_DISCOURSE_FAILED_LOOKUP"
+  AUTHENTICATED_ENV = "_DISCOURSE_AUTHENTICATED"
   TOKEN_COOKIE = ENV["DISCOURSE_TOKEN_COOKIE"] || "_t"
   PATH_INFO = "PATH_INFO"
   COOKIE_ATTEMPTS_PER_MIN = 10
@@ -151,17 +150,20 @@ class Auth::DefaultCurrentUserProvider
   # our current user, return nil if none is found
   def current_user
     return @env[CURRENT_USER_KEY] if @env.key?(CURRENT_USER_KEY)
-    raise @env[FAILED_LOOKUP_ENV] if @env[FAILED_LOOKUP_ENV]
 
+    user, scoped_keys = @env[AUTHENTICATED_ENV] ||= user_and_scoped_keys
+    return @env[CURRENT_USER_KEY] = user if scoped_keys.empty?
+
+    raise Discourse::InvalidAccess if !block_given? || !scoped_keys.all? { |key| yield key }
+    user
+  end
+
+  def user_and_scoped_keys
     @env.delete(BROWSER_LOGIN_ID)
 
     # bypass if we have the shared session header
     if shared_key = @env["HTTP_X_SHARED_SESSION_KEY"]
-      return(
-        @env[CURRENT_USER_KEY] = BotRoleGrant.enforce_for_request!(
-          self.class.read_shared_session_key(shared_key),
-        )
-      )
+      return BotRoleGrant.enforce_for_request!(self.class.read_shared_session_key(shared_key)), []
     end
 
     request = @request
@@ -287,8 +289,7 @@ class Auth::DefaultCurrentUserProvider
       end
     end
 
-    @env[AUTHENTICATED_KEYS_ENV] = [@api_key, user_api_key_obj].compact
-    @env[CURRENT_USER_KEY] = current_user
+    [current_user, [@scoped_api_key, user_api_key_obj].compact]
   end
 
   def refresh_session(user, session, cookie_jar)
@@ -518,9 +519,9 @@ class Auth::DefaultCurrentUserProvider
         @env[HTML_LAYOUT_DISALLOWED_ENV] = true
       end
 
-      return nil if !api_key.ip_allowed?(@env)
+      return nil if scopes.blank? && !api_key.request_allowed?(@env)
 
-      @api_key = api_key
+      @scoped_api_key = api_key if scopes.present?
       @env[SCOPED_API_KEY_ENV] = scopes.present?
 
       user =

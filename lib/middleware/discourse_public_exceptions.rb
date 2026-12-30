@@ -64,12 +64,6 @@ module Middleware
             end
           end
 
-          begin
-            ApiKeyAuthorization.enforce!(env)
-          rescue StandardError
-            nil
-          end
-
           if ApplicationController.rescue_with_handler(exception, object: fake_controller)
             # Calling `ActionDispatch::Response#to_a` here to ensure that cache control headers are set.
             response.to_a
