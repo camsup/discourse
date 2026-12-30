@@ -148,23 +148,24 @@ class Auth::DefaultCurrentUserProvider
   end
 
   # our current user, return nil if none is found
-  def current_user
+  def current_user(&)
     return @env[CURRENT_USER_KEY] if @env.key?(CURRENT_USER_KEY)
 
-    user, scoped_keys = @env[SCOPED_KEY_USER_ENV] || user_and_scoped_keys
-    return @env[CURRENT_USER_KEY] = user if scoped_keys.empty?
+    if @env.key?(SCOPED_KEY_USER_ENV)
+      user, scoped_keys = @env[SCOPED_KEY_USER_ENV]
+      raise Discourse::InvalidAccess if !block_given? || !scoped_keys.all?(&)
+      return user
+    end
 
-    @env[SCOPED_KEY_USER_ENV] = [user, scoped_keys]
-    raise Discourse::InvalidAccess if !block_given? || !scoped_keys.all? { |key| yield key }
-    user
-  end
-
-  def user_and_scoped_keys
     @env.delete(BROWSER_LOGIN_ID)
 
     # bypass if we have the shared session header
     if shared_key = @env["HTTP_X_SHARED_SESSION_KEY"]
-      return BotRoleGrant.enforce_for_request!(self.class.read_shared_session_key(shared_key)), []
+      return(
+        @env[CURRENT_USER_KEY] = BotRoleGrant.enforce_for_request!(
+          self.class.read_shared_session_key(shared_key),
+        )
+      )
     end
 
     request = @request
@@ -290,7 +291,11 @@ class Auth::DefaultCurrentUserProvider
       end
     end
 
-    [current_user, [@scoped_api_key, user_api_key_obj].compact]
+    scoped_keys = [@scoped_api_key, user_api_key_obj].compact
+    return @env[CURRENT_USER_KEY] = current_user if scoped_keys.empty?
+
+    @env[SCOPED_KEY_USER_ENV] = [current_user, scoped_keys]
+    self.current_user(&)
   end
 
   def refresh_session(user, session, cookie_jar)
