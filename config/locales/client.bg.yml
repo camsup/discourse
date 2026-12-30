@@ -6,35 +6,127 @@
 
 bg:
   js:
+    dsa_notice:
+      choice_title: "Незаконно е"
+      choice_description: "Изпратете подробен доклад, обясняващ защо това съдържание е незаконно."
+      go_back: "Назад"
+      title: "Докладване на незаконно съдържание"
+      content_url: "Точен URL адрес на съдържанието"
+      explanation: "Защо смятате, че това съдържание е незаконно?"
+      explanation_help: "Опишете фактите и защо съдържанието може да е незаконно. Не е необходимо да цитирате конкретен закон."
+      name: "Пълно име или име на организация"
+      email: "Имейл адрес"
+      declaration_section: "Декларация"
+      declaration: "Искрено вярвам, че фактите и твърденията в този доклад са верни и пълни"
+      submit: "Изпращане на доклад"
+      get_email_code: "Получаване на код по имейл"
+      resend_email_code: "Повторно изпращане на код"
+      email_verified: "Потвърдено"
+      verification_code: "Код за потвърждение"
+      received: "Докладът е получен"
+      received_description: "%{site} получи вашия доклад за преглед."
+      reference: "Референтният номер на вашия доклад е <strong>%{reference}</strong>."
+      contact_confirmation: "Ще ви изпратим по имейл разписка и копие от доклада. Екипът за преглед ще ви уведоми по имейл за резултата."
+    ace_editor:
+      resize: "Преоразмеряване на редактора на код"
     code_editor:
+      duplicate_json_key: 'Дублиран ключ „%{key}“. Използва се само последната стойност.'
+      resize: "Преоразмеряване на редактора на код"
+      load_failed: "Редакторът на код не можа да се зареди. Презаредете страницата, за да опитате отново."
+      tab_hint: "Натиснете Escape, след което Tab, за да преместите фокуса извън редактора."
+      completions: "Предложения"
       search:
-        next: "Напред"
-        previous: "Предишни"
-        close: "Затвори"
-        go: "Отиди"
+        find: "Търсене"
+        replace: "Замяна"
+        next: "Следващо"
+        previous: "Предишно"
+        all: "Избиране на всички съвпадения"
+        match_case: "Съвпадение по регистър"
+        regexp: "Регулярен израз"
+        by_word: "Цели думи"
+        replace_all: "Замяна на всички"
+        close: "Затваряне"
+        go_to_line: "Отиване на ред"
+        go: "Отиване"
+        current_match: "Текущо съвпадение"
+        on_line: "на ред"
+        replaced_match: "Заменено съвпадение на ред %{line}"
+        replaced_all: "Заменени съвпадения: %{matches}"
       fold:
+        fold_line: "Сгъване на ред"
+        unfold_line: "Разгъване на ред"
+        folded_code: "Сгънат код"
+        unfold: "Разгъване"
+        folded_lines: "Сгънати редове"
+        unfolded_lines: "Разгънати редове"
         to: "до"
       liquid:
         sections:
           tags: "Етикети"
+          filters: "Филтри"
     user_api_key:
-      deny: "Отмени"
+      title: 'Упълномощаване на „%{application_name}“'
+      authorize: "Упълномощаване"
+      deny: "Отказ"
+      logged_in_as: "Влезли сте като"
+      permissions_header: 'Това ще позволи на „%{application_name}“ да:'
+      redirect_warning: "Упълномощаването ще ви пренасочи към"
+      expiry_notice: 'Този ключ за „%{application_name}“ ще изтече на %{expires_at}.'
+      write_scope_warning: "Заявен е пълен достъп за запис — това приложение ще може да публикува, редактира и изтрива съдържание. Продължете само ако му имате пълно доверие."
+      copy_key: "Копиране на ключа"
       copied: "Копирано!"
+      otp_description: 'Искате ли да позволите на „%{application_name}“ достъп до този сайт?'
+      no_trust_level: "Съжаляваме, нямате необходимото ниво на доверие за достъп до потребителския API"
+      generic_error: "Съжаляваме, не можем да издадем потребителски API ключове; възможно е тази функция да е изключена от администратора на сайта"
       device:
+        title: "Упълномощаване на приложение"
+        enter_code: "Въведете кода, показан във вашето приложение."
         code: "Код"
-        continue: "Напред"
+        enter_full_code: "Въведете пълния код, за да упълномощите това приложение."
+        continue: "Продължаване"
+        invalid_code: "Съжаляваме, този код е невалиден. Проверете го и опитайте отново."
+        expired_code: "Съжаляваме, този код е изтекъл или вече е използван. Заявете нов код от приложението и опитайте отново."
+        authorize_title: 'Упълномощаване на „%{application_name}“'
+        expiry_notice: "Изтича: %{expires_at}"
+        no_expiry_warning: "Този ключ няма да изтече автоматично. Упълномощете само ако имате пълно доверие на приложението."
+        unregistered_app_warning: "Това приложение не е регистрирано или потвърдено от този сайт. Продължете само ако имате пълно доверие на източника на кода."
+        complete: "Упълномощаването е завършено"
+        denied: "Упълномощаването е отказано"
+        return_to_cli: "Вече можете да се върнете в терминала или приложението си."
     blocks:
       ghost:
-        status: "Статус"
-        in_location: "в"
+        status: "Състояние"
+        conditions: "Условия"
+        arguments: "Аргументи"
+        container_args: "Аргументи на контейнера"
+        in_location: "във"
         hidden: "скрит"
+        not_registered: "не е регистриран"
+        no_visible_children: "няма видими дъщерни елементи"
         failed: "провалени"
     access_control:
       manage:
         access_permission_editor: "Редактор"
+        access_permission_editor_description: "Може да създава и редактира съдържание за този обект"
         access_permission_owner: "Притежател"
+        access_permission_owner_description: "Притежателят има пълен контрол върху този/тази %{target} и може да добавя или премахва други притежатели."
+        access_permission_viewer: "Наблюдател"
+        access_permission_viewer_description: "Може да преглежда съдържание за този обект"
         access_permission_remove: "Премахване"
-        grantee_removed: "Премахнат %{name}"
+        access_permission_remove_description: "Премахване на правата за този получател"
+        add_group: "Добавяне на потребител или група"
+        grantee_added: "Добавен е %{name} като %{permission}"
+        grantee_removed: "Премахнат е %{name}"
+        grantee_permission_changed: "%{name} вече е %{permission}"
+        mandatory_acl_tooltip: "Това разрешение е задължително за %{name} и не може да бъде премахнато"
+        mandatory: "Задължително"
+        disallowed: "Забранено"
+        required_permission_not_added: "Поне един получател трябва да има разрешение %{permission} за този/тази %{typeName}"
+        owner_required: "Поне един потребител трябва да остане собственик на този/тази %{typeName}"
+    carousel:
+      go_to_slide: "Отиване на слайд %{index}"
+      previous: "Предишен слайд"
+      next: "Следващ слайд"
     number:
       format:
         separator: ","
@@ -44,8 +136,8 @@ bg:
           format: "%n %u"
           units:
             byte:
-              one: Байт
-              other: Байта
+              one: байт
+              other: байта
             gb: ГБ
             kb: КБ
             mb: МБ
@@ -66,9 +158,11 @@ bg:
       long_with_year: "D MMM YYYY HH:mm"
       long_with_year_no_time: "D MMM YYYY"
       full_with_year_no_time: "D MMMM YYYY"
-      long_date_without_year: "MMM D, LT"
+      long_date_with_year: "D MMM YYYY LT"
+      long_date_without_year: "D MMM LT"
       long_date_with_year_without_time: "D MMM YYYY"
-      long_date_without_year_with_linebreak: "MMM D <br/>LT"
+      long_date_without_year_with_linebreak: "D MMM <br/>LT"
+      long_date_with_year_with_linebreak: "D MMM YYYY <br/>LT"
       wrap_ago: "преди %{date}"
       wrap_on: "на %{date}"
       tiny:
@@ -167,37 +261,140 @@ bg:
       from_placeholder: "от дата"
       to_placeholder: "до дата"
     date_range_picker:
-      apply: "Приложи"
+      apply: "Прилагане"
+      start_date: "Начална дата"
+      end_date: "Крайна дата"
+      date_placeholder: "гггг/мм/дд"
       presets:
+        label: "Бързи периоди"
         last_7_days: "Последните 7 дни"
         last_30_days: "Последните 30 дни"
+        last_3_months: "Последните 3 месеца"
+        last_6_months: "Последните 6 месеца"
+        last_year: "Последната година"
     languages:
+      ar:
+        name: арабски
+      be:
+        name: беларуски
       bg:
         name: български
+      bs_BA:
+        name: босненски
+      ca:
+        name: каталонски
+      cs:
+        name: чешки
+      da:
+        name: датски
+      de:
+        name: немски
+      el:
+        name: гръцки
+      en:
+        name: английски
+      en_GB:
+        name: английски (Великобритания)
+      es:
+        name: испански
+      et:
+        name: естонски
+      fa_IR:
+        name: персийски
+      fi:
+        name: фински
+      fr:
+        name: френски
+      gl:
+        name: галисийски
+      he:
+        name: иврит
+      hr:
+        name: хърватски
+      hu:
+        name: унгарски
+      hy:
+        name: арменски
+      id:
+        name: индонезийски
+      it:
+        name: италиански
+      ja:
+        name: японски
+      ko:
+        name: корейски
+      lt:
+        name: литовски
+      lv:
+        name: латвийски
+      nb_NO:
+        name: норвежки (букмол)
+      nl:
+        name: нидерландски
+      pl_PL:
+        name: полски
+      pt:
+        name: португалски
+      pt_BR:
+        name: португалски (Бразилия)
+      ro:
+        name: румънски
+      ru:
+        name: руски
+      sk:
+        name: словашки
+      sl:
+        name: словенски
+      sq:
+        name: албански
+      sr:
+        name: сръбски
+      sv:
+        name: шведски
+      sw:
+        name: суахили
+      te:
+        name: телугу
+      th:
+        name: тайски
       tr_TR:
         name: турски
+      ug:
+        name: уйгурски
+      uk:
+        name: украински
+      ur:
+        name: урду
+      vi:
+        name: виетнамски
+      zh_TW:
+        name: китайски (традиционен)
+      zh_CN:
+        name: китайски (опростен)
     share:
-      post: "публикация #%{postNumber} от @%{username}"
-      close: "затвори"
-      facebook: "Споделете във Facebook"
-      email: "Изпратете чрез имейл"
-      url: "Копирайте и споделете линка"
+      post: "публикация №%{postNumber} от @%{username}"
+      close: "затваряне"
+      twitter: "Споделяне в X"
+      facebook: "Споделяне във Facebook"
+      email: "Изпращане по имейл"
+      url: "Копиране и споделяне на URL адреса"
     word_connector:
       comma: ", "
       last_item: "и"
     action_codes:
+      topic_created: "Създаде тази тема %{when}"
       public_topic: "Направи тази тема публична на %{when}"
       open_topic: "Преобразува това в тема %{when}"
-      private_topic: "Направи тази тема персонално съобщение%{when}"
+      private_topic: "Направи тази тема лично съобщение %{when}"
       split_topic: "Раздели тази тема %{when}"
-      invited_user: "Покани %{who} на %{when}"
-      invited_group: "Покани %{who} на %{when}"
-      user_left: "%{who}напусна чата %{when}"
-      removed_user: "Изтри %{who} на %{when}"
-      removed_group: "Изтри %{who} на %{when}"
-      autobumped: "Автоматично вдигната %{when}"
-      tags_changed: "Етикетите са актуализирани %{when}"
-      category_changed: "Категорията е актуализирана %{when}"
+      invited_user: "Покани %{who} %{when}"
+      invited_group: "Покани %{who} %{when}"
+      user_left: "%{who} напусна това съобщение %{when}"
+      removed_user: "Премахна %{who} %{when}"
+      removed_group: "Премахна %{who} %{when}"
+      autobumped: "Автоматично издигната %{when}"
+      tags_changed: "Етикетите са обновени %{when}"
+      category_changed: "Категорията е обновена %{when}"
       autoclosed:
         enabled: "Затворена %{when}"
         disabled: "Отворена %{when}"
@@ -214,94 +411,143 @@ bg:
         enabled: "Закована глобално %{when}"
         disabled: "Откована %{when}"
       visible:
-        enabled: "Добавена в списъка %{when}"
-        disabled: "Премахната от списъка %{when}"
+        enabled: "Показана в списъка %{when}"
+        disabled: "Скрита от списъка %{when}"
       banner:
         enabled: "Направи темата банер на %{when}. Тя ще се появява най-отгоре на всяка страница докато не бъде премахната от потребителя. "
         disabled: "Тази тема вече не е банер %{when} . Тя няма да се показва най-отгоре на всяка страница."
-      forwarded: "Препратих горния имейл"
+      forwarded: "Препрати горния имейл"
     topic_admin_menu: "действия по темата"
     skip_to_main_content: "Прескачане към основното съдържание"
-    skip_user_nav: "Преминаване към съдържанието на профила"
+    skip_links_label: "Прескачане на навигацията"
+    skip_to_post: "Прескачане към публикация №%{post_number}"
+    skip_to_where_you_left_off: "Прескачане до мястото, където спряхте (публикация №%{post_number})"
+    skip_to_where_you_left_off_last: "Прескачане до мястото, където спряхте (последен отговор, публикация №%{post_number})"
+    skip_to_last_reply: "Прескачане към последния отговор"
+    skip_to_top: "Прескачане към началото"
+    skip_user_nav: "Прескачане към съдържанието на профила"
+    a11y_announcement_separator: ". "
+    color_input:
+      picker: "Избор на цвят"
     reorder:
-      removed: "Премахнат %{label}"
-      move_to: "премести в"
-    emails_are_disabled: "Всички изходящи имейли са изцяло забранени от администратора. Няма да бъдат изпращани никакви имейл известия."
-    emails_are_disabled_non_staff: "Изходящият имейл е деактивиран за потребители, които не са от екипа"
+      announcement: "Преместено %{label} на позиция %{position} от %{total}"
+      announcement_cross_list: "Преместено %{label} в %{list}, позиция %{position} от %{total}"
+      handle: "Пренареждане на %{label}"
+      actions: "Действия за %{label}"
+      actions_description: "Използвайте клавишите със стрелки за придвижване между редовете. Натиснете Enter за действия."
+      handle_description: "Използвайте клавишите със стрелки за придвижване между редовете. Натиснете Enter за опции за преместване."
+      handle_description_drag_only: "Плъзнете, за да преместите този ред."
+      remove: "Премахване на %{label}"
+      removed: "Премахнато %{label}"
+      move_up: "Преместване нагоре"
+      move_down: "Преместване надолу"
+      move_to_top: "Преместване най-отгоре"
+      move_to_bottom: "Преместване най-отдолу"
+      move_to: "Преместване във"
+      move_to_list: "Преместване във %{list}"
+      position: "%{position} от %{total}"
+      at_start: "%{label} вече е на първо място"
+      at_end: "%{label} вече е на последно място"
+      move_refused: "Неуспешно преместване на %{label}"
+      add_item: "Добавяне на елемент"
+    emails_are_disabled: "Всички изходящи имейли са глобално изключени от администратор. Няма да се изпращат никакви имейл известия."
+    emails_are_disabled_no_smtp: "Всички изходящи имейли са изключени, защото не е конфигуриран SMTP сървър. Не могат да се изпращат никакви имейли."
+    emails_are_disabled_non_staff: "Изходящите имейли са изключени за потребители извън екипа."
     software_update_prompt:
-      dismiss: "Отмени"
+      message: "Обновихме този сайт, <span>моля презаредете</span>, за да работи всичко безпроблемно."
+      dismiss: "Скриване"
+    notifications_tracking:
+      tooltip: "Ниво на известия: %{level}"
     back_button: "Назад"
+    confirm_button: "Потвърждаване"
     welcome_banner:
       header:
         new_members: "Добре дошли, %{preferred_display_name}!"
         logged_in_members: "Добре дошли отново, %{preferred_display_name}!"
         anonymous_members: "Добре дошли в %{site_name}!"
       search_placeholder: "Търсене"
+    impersonation:
+      notice: "Представяте се като %{username}"
+      time_left:
+        one: "(остава %{count} минута)"
+        other: "(остават %{count} минути)"
+      stop: "Прекратяване на представянето"
     themes:
       default_description: "По подразбиране"
-      error_caused_by: "Причинено от '%{name}'. <a target='blank' href='%{path}'>Щракнете тук</a> за да актуализирате, преконфигурирате или деактивирате."
+      broken_theme_alert: "Възможно е сайтът ви да не работи, защото тема / компонент има грешки. Проверете конзолата на браузъра за повече информация."
+      error_caused_by: "Причинено от „%{name}“. <a target='blank' href='%{path}'>Щракнете тук</a>, за да обновите, преконфигурирате или изключите."
       only_admins: "(това съобщение се показва само на администраторите на сайта)"
-    broken_decorator_alert: "Публикациите може да не се показват правилно, тъй като един от декораторите на съдържанието на публикациите на вашия сайт сигнализира за грешка."
+    broken_decorator_alert: "Публикациите може да не се показват правилно, защото един от декораторите на съдържанието на вашия сайт върна грешка."
+    broken_plugin_alert: "Причинено от приставка „%{name}“"
     s3:
       regions:
-        ap_northeast_1: "Азия (Токио)"
-        ap_northeast_2: "Азия (Сеул)"
-        ap_east_1: "Азия (Хонг Конг)"
-        ap_south_1: "Азия (Мумбай)"
-        ap_southeast_1: "Азия (Сингапур)"
-        ap_southeast_2: "Океания (Сидни)"
-        ca_central_1: "Canada (Central)"
+        ap_northeast_1: "Азиатско-тихоокеански (Токио)"
+        ap_northeast_2: "Азиатско-тихоокеански (Сеул)"
+        ap_east_1: "Азиатско-тихоокеански (Хонконг)"
+        ap_south_1: "Азиатско-тихоокеански (Мумбай)"
+        ap_southeast_1: "Азиатско-тихоокеански (Сингапур)"
+        ap_southeast_2: "Азиатско-тихоокеански (Сидни)"
+        ca_central_1: "Канада (Централна)"
         cn_north_1: "Китай (Пекин)"
-        cn_northwest_1: "China (Ningxia)"
-        eu_central_1: "EU (Франкфурт)"
-        eu_north_1: "EU (Stockholm)"
+        cn_northwest_1: "Китай (Нинся)"
+        eu_central_1: "ЕС (Франкфурт)"
+        eu_north_1: "ЕС (Стокхолм)"
         eu_south_1: "ЕС (Милано)"
-        eu_west_1: "EU (Ирландия)"
-        eu_west_2: "EU (London)"
-        eu_west_3: "EU (Paris)"
-        sa_east_1: "South America (São Paulo)"
-        us_east_1: "US East (Из. Вирджиния)"
-        us_east_2: "US East (Ohio)"
-        us_gov_east_1: "AWS GovCloud (US-East)"
-        us_gov_west_1: "AWS GovCloud (US-West)"
-        us_west_1: "US West (С. Калифорния)"
-        us_west_2: "US West (Орегон)"
+        eu_west_1: "ЕС (Ирландия)"
+        eu_west_2: "ЕС (Лондон)"
+        eu_west_3: "ЕС (Париж)"
+        sa_east_1: "Южна Америка (Сао Пауло)"
+        us_east_1: "САЩ Изток (Сев. Вирджиния)"
+        us_east_2: "САЩ Изток (Охайо)"
+        us_gov_east_1: "AWS GovCloud (САЩ-Изток)"
+        us_gov_west_1: "AWS GovCloud (САЩ-Запад)"
+        us_west_1: "САЩ Запад (Сев. Калифорния)"
+        us_west_2: "САЩ Запад (Орегон)"
     clear_input: "Изчистване на полето"
-    edit: "Редактирай"
-    edit_topic: "редактирайте заглавието и категорията на тази тема"
+    edit: "Редактиране"
+    edit_topic: "редактиране на заглавието и категорията на тази тема"
     expand: "Разгъване"
-    not_implemented: "Тази функционалност все още не е добавена."
+    not_implemented: "Тази функционалност все още не е внедрена, съжаляваме!"
     no_value: "Не"
     yes_value: "Да"
     ok_value: "Добре"
-    cancel_value: "Прекрати"
-    submit: "Изпрати"
-    delete: "Изтрий"
+    cancel_value: "Отказ"
+    submit: "Изпращане"
+    delete: "Изтриване"
     generic_error: "Съжаляваме, възникна грешка."
-    generic_error_with_reason: "Грешка: %{error}"
+    generic_error_with_reason: "Възникна грешка: %{error}"
     multiple_errors: "Възникнаха множество грешки: %{errors}"
+    too_many_requests:
+      one: "Извършихте това действие твърде много пъти. Моля, изчакайте %{count} секунда, преди да опитате отново."
+      other: "Извършихте това действие твърде много пъти. Моля, изчакайте %{count} секунди, преди да опитате отново."
     sign_up: "Регистрация"
     log_in: "Вход"
-    age: "Години"
-    joined: "Присъединен"
-    admin_title: "Админ"
-    show_more: "покажи повече"
+    age: "Възраст"
+    joined: "Присъединил се"
+    admin_title: "Администратор"
+    advanced_mode_toggle:
+      advanced_mode: "Разширен режим"
+      simple_mode: "Опростен режим"
+    show_more: "показване на повече"
     show_help: "Опции"
     links: "Връзки"
     links_lowercase:
       one: "връзка"
       other: "връзки"
-    faq: "FAQ"
+    faq: "ЧЗВ"
     guidelines: "Насоки"
     privacy_policy: "Декларация за поверителност"
     privacy: "Поверителност"
     tos: "Правила за ползване"
     rules: "Правила"
     conduct: "Правила за поведение"
-    now: "преди малко"
+    now: "току-що"
     read_more: "прочетете още"
     more: "Още"
     more_options: "Още опции"
+    x_more:
+      one: "Още %{count}"
+      other: "Още %{count}"
     never: "никога"
     every_30_minutes: "на всеки 30 минути"
     every_hour: "на всеки час"
@@ -310,16 +556,21 @@ bg:
     every_month: "всеки месец"
     every_six_months: "на всеки шест месеца"
     max_of_count:
-      one: "максимално от %{count}"
-      other: "максимално от %{count}"
+      one: "макс. %{count}"
+      other: "макс. %{count}"
     period_chooser:
       aria_label: "Филтриране по период"
     related_messages:
       title: "Свързани съобщения"
       pill: "Свързани съобщения"
+      see_all: 'Вижте <a href="%{path}">всички съобщения</a> от @%{username}…'
     suggested_topics:
+      title: "Нови и непрочетени теми"
       pill: "Предложени"
       pm_title: "Предложени съобщения"
+    admin_onboarding_banner:
+      launch_in_easy_steps: "Настройте вашата общност"
+      launch_in_easy_steps_subtitle: "%{completed_steps} от %{step_count} стъпки са завършени"
     design_wizard:
       back: "Назад"
       next: "Напред"
@@ -334,18 +585,38 @@ bg:
           boxes: "Кутии"
           only: "Само категории"
     about:
-      edit: "Редактирайте тази страница"
+      edit: "Редактиране на тази страница"
       simple_title: "Относно"
       title: "За %{title}"
       stats: "Статистика на сайта"
-      our_admins: "Нашите админи"
+      our_admins: "Нашите администратори"
       our_moderators: "Нашите модератори"
       moderators: "Модератори"
       stat:
+        all_time: "За цялото време"
         last_day: "24 часа"
+        last_7_days: "7 дни"
+        last_30_days: "30 дни"
       like_count: "Харесвания"
       topic_count: "Теми"
       post_count: "Публикации"
+      user_count: "Регистрации"
+      active_user_count: "Дейни потребители"
+      visitor_count: "Посетители"
+      eu_visitor_count: "Посетители от Европейския съюз"
+      traffic_info_footer_MF: |
+        През последните 6 месеца този сайт е предоставял съдържание на приблизително { total_visitors, plural,
+            one {# човек}
+          other {# души}
+        } месечно, от които приблизително { eu_visitors, plural,
+            one {# човек}
+          other {# души}
+        } от Европейския съюз.
+      contact: "Свържете се с нас"
+      contact_info: "В случай на критичен проблем или спешен въпрос, засягащ този сайт, моля, свържете се с %{contact_info}."
+      site_activity: "Дейност в сайта"
+      view_more: "Вижте повече"
+      view_less: "Вижте по-малко"
       activities:
         topics:
           one: "%{formatted_number} тема"
@@ -353,6 +624,15 @@ bg:
         posts:
           one: "%{formatted_number} публикация"
           other: "%{formatted_number} публикации"
+        active_users:
+          one: "%{formatted_number} деен потребител"
+          other: "%{formatted_number} дейни потребители"
+        sign_ups:
+          one: "%{formatted_number} регистрация"
+          other: "%{formatted_number} регистрации"
+        likes:
+          one: "%{formatted_number} харесване"
+          other: "%{formatted_number} харесвания"
         visitors_MF: |
           { total_count, plural,
               one {{total_formatted_number} посетител}
@@ -362,10 +642,30 @@ bg:
             other {{eu_formatted_number}}
           } от ЕС
         periods:
-          last_7_days: "през последните 7 дни"
+          last_7_days: "за последните 7 дни"
           today: "днес"
+          all_time: "за цялото време"
+      member_count:
+        one: "%{formatted_number} участник"
+        other: "%{formatted_number} участници"
+      admin_count:
+        one: "%{formatted_number} администратор"
+        other: "%{formatted_number} администратори"
+      moderator_count:
+        one: "%{formatted_number} модератор"
+        other: "%{formatted_number} модератори"
+      report_inappropriate_content: "Ако попаднете на неподходящо съдържание, не се колебайте да започнете разговор с нашите модератори и администратори. Не забравяйте да влезете в профила си, преди да се свържете с нас."
+      site_age:
+        less_than_one_month: "Създаден преди < 1 месец"
+        month:
+          one: "Създаден преди %{count} месец"
+          other: "Създаден преди %{count} месеца"
+        year:
+          one: "Създаден преди %{count} година"
+          other: "Създаден преди %{count} години"
     bookmarked:
       title: "Отметка"
+      delete_bookmarks: "Изтриване на всички отметки"
       help:
         bookmark: "Кликнете, за да добавите тази тема в отметки"
         edit_bookmark: "Кликнете, за да редактирате отметката на публикация в тази тема"
@@ -376,18 +676,23 @@ bg:
       also_set_reminder: "Да се зададе и напомняне?"
       bookmarked_success: "Добавено в отметките!"
       deleted_bookmark_success: "Отметката е изтрита!"
+      reminder_set_success: "Напомнянето е зададено!"
+      reminder_clear_success: "Напомнянето е изчистено"
       created: "Отбелязахте тази публикация. %{name}"
       created_generic: "Отбелязахте тази публикация. %{name}"
       create: "Създайте отметка"
+      clear_reminder: "Изчистване на напомнянето"
       edit: "Редактиране на отметката"
       not_bookmarked: "добавете тази публикация в Отметки"
       topic_bookmark: "Тема"
+      post_bookmark: "Публикация №%{post_number}"
+      jump_to_post: "Преминаване към №%{post_number}"
       remove_reminder_keep_bookmark: "Премахнете напомнянето и запазете отметката"
       created_with_reminder: "Отбелязахте тази публикация с напомняне %{date}. %{name}"
       created_with_reminder_generic: "Записахте това в отметките с напомняне %{date}. %{name}"
       delete: "Изтрийте отметката"
       confirm_delete: "Наистина ли искате да изтриете тази отметка? Напомнянето, свързано с нея, също ще бъде отменено."
-      save: "Запази"
+      save: "Запазване"
       no_timezone: 'Не може да получавате напомняния, защото не сте настроили своята часова зона. Може да го направите <a href="%{basePath}/my/preferences/profile">във Вашия профил</a>.'
       invalid_custom_datetime: "Въведените дата и час не са валидни. Опитайте отново."
       list_permission_denied: "Нямате право да преглеждате отметките на този потребител."
@@ -404,6 +709,9 @@ bg:
       bulk:
         select_all: "Избери всички"
         clear_all: "Изчисти Всички"
+        selected_count:
+          one: "%{count} избрана"
+          other: "%{count} избрани"
       reminders:
         today_with_time: "днес в %{time}"
         tomorrow_with_time: "утре в %{time}"
@@ -432,14 +740,14 @@ bg:
       one: "Вижте %{count} нова тема"
       other: "Вижте %{count} нови теми"
     topic_count_categories:
-      one: "Вижте %{count} нова или актуализирана тема"
-      other: "Вижте %{count} нови или актуализирани теми"
+      one: "Вижте %{count} нова или обновена тема"
+      other: "Вижте %{count} нови или обновени теми"
     topic_count_latest:
-      one: "Вижте %{count} нова или актуализирана тема"
-      other: "Вижте %{count} нови или актуализирани теми"
+      one: "Вижте %{count} нова или обновена тема"
+      other: "Вижте %{count} нови или обновени теми"
     topic_count_unseen:
-      one: "Вижте %{count} нова или актуализирана тема"
-      other: "Вижте %{count} нови или актуализирани теми"
+      one: "Вижте %{count} нова или обновена тема"
+      other: "Вижте %{count} нови или обновени теми"
     topic_count_unread:
       one: "Виж %{count} непрочетена тема"
       other: "Виж %{count} непрочетени теми"
@@ -447,10 +755,10 @@ bg:
       one: "Вижте %{count} нова тема"
       other: "Вижте %{count} нови теми"
     preview: "преглед"
-    cancel: "Прекрати"
+    cancel: "Отказ"
     done: "Готово"
     deleting: "Изтриване…"
-    save: "Запазете промените"
+    save: "Запазване на промените"
     saving: "Запазване…"
     saved: "Запазено!"
     upload: "Качване"
@@ -458,19 +766,19 @@ bg:
     processing: "Обработва се…"
     uploading_filename: "Качване: %{filename}…"
     processing_filename: "Обработва се: %{filename}…"
-    clipboard: "клипборд"
+    clipboard: "буферна памет"
     uploaded: "Качено!"
     pasting: "Копиране…"
-    enable: "Позволи"
-    disable: "Деактивиране"
-    continue: "Напред"
-    switch_to_anon: "Влез в Анонимен режим. "
-    switch_from_anon: "Излез от Анонимен режим."
+    enable: "Включване"
+    disable: "Изключване"
+    continue: "Продължаване"
+    switch_to_anon: "Влизане в анонимен режим"
+    switch_from_anon: "Излизане от анонимен режим"
     select_placeholder: "Изберете…"
     none_placeholder: "Без"
     banner:
       close: "Отхвърляне на този банер"
-      edit: "Редактирай"
+      edit: "Редактиране"
     pwa:
       install_banner: "Искате ли <a href>да инсталирате %{title} на това устройство?</a>"
     choose_topic:
@@ -2055,6 +2363,8 @@ bg:
         name: "Google"
         title: "Влезте с Google"
         sr_title: "Влезте с Google"
+      twitter:
+        name: "X"
       instagram:
         name: "Instagram"
         title: "Влезте с Instagram"
@@ -2175,6 +2485,23 @@ bg:
       reset: "Нулиране"
       sort_label: "Подреждане по"
       sort_trigger_label: "Подреждане по: %{sort}"
+    d_select:
+      placeholder: "Изберете…"
+      search_placeholder: "Търсене…"
+      aria_label: "Опции"
+      footer_label: "Действия"
+      minimum:
+        one: "Изберете поне %{count} елемент."
+        other: "Изберете поне %{count} елемента."
+      option_added: "Добавен %{item}"
+      option_removed: "Премахнат %{item}"
+      results_count:
+        one: "%{count} резултат"
+        other: "%{count} резултата"
+      compact_count: "%{count}"
+      more_chips: "+%{count}"
+      none_label: "Без"
+      loading_label: "Зареждане…"
     shared_drafts:
       title: "Споделени чернови"
       notice: "Тази тема е видима само за тези, които могат да публикуват споделени чернови."
@@ -2312,34 +2639,13 @@ bg:
       empty: "Няма намерени известия."
       reviewable_items: "точки, изискващи преглед"
       watching_first_post_label: "Нова тема"
-      mentioned: "<span>%{username}</span> %{description}"
-      group_mentioned: "<span>%{username}</span> %{description}"
-      quoted: "<span>%{username}</span> %{description}"
-      bookmark_reminder: "<span>%{username}</span> %{description}"
-      replied: "<span>%{username}</span> %{description}"
-      posted: "<span>%{username}</span> %{description}"
-      watching_category_or_tag: "<span>%{username}</span> %{description}"
-      edited: "<span>%{username}</span> %{description}"
-      liked: "<span>%{username}</span> %{description}"
-      liked_2: "<span class='double-user'>%{username}, %{username2}</span> %{description}"
       liked_by_2_users: "%{username}, %{username2}"
-      liked_consolidated: "<span>%{username}</span> %{description}"
-      linked_consolidated: "<span>%{username}</span> %{description}"
-      private_message: "<span>%{username}</span> %{description}"
-      invited_to_topic: "<span>%{username}</span> %{description}"
-      invitee_accepted: "<span>%{username}</span> прие поканата ви"
       invitee_accepted_your_invitation: "прие поканата ви"
-      moved_post: "<span>%{username}</span> преместен %{description}"
-      linked: "<span>%{username}</span> %{description}"
       granted_badge: "Спечелихте „%{description}“"
-      topic_reminder: "<span>%{username}</span> %{description}"
-      watching_first_post: "<span>Нова тема</span> %{description}"
       membership_request_accepted: "Прието членство в '%{group_name}'"
       membership_request_consolidated:
         one: "%{count} отворена заявка за членство в „%{group_name}“"
         other: "%{count} отворени заявки за членство в '%{group_name}'"
-      reaction: "<span>%{username}</span> %{description}"
-      reaction_2: "<span>%{username}, %{username2}</span> %{description}"
       new_features: "Налични са нови функции!"
       upcoming_changes:
         available:
@@ -3549,7 +3855,6 @@ bg:
     mobile_tab_bar:
       new_topic: "Нова тема"
       create: "Създай"
-      more: "Още"
       back: "Назад"
       topics: "Теми"
       drafts:
@@ -3701,6 +4006,7 @@ bg:
       actions:
         create_topic: "Нова тема"
         message_user: "Съобщение до @%{username}"
+        message_group: "Съобщение до %{group}"
         log_out: "Излизане"
         reply_to_topic: "Отговорете на тема"
         tracking_watching: "Наблюдавай"
