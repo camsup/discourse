@@ -5,11 +5,6 @@ class ApiKeyScope < ActiveRecord::Base
   validates :action, presence: true
 
   class << self
-    def authorized_user(env)
-      env.delete(RouteMatcher::PATH_PARAMETERS)
-      Discourse.current_user_provider.new(env).current_user { |key| key.allow?(env) }
-    end
-
     def list_actions
       actions = %w[list#category_feed list#category_default list#latest_feed]
 

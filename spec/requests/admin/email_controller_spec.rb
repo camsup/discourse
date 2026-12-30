@@ -312,13 +312,13 @@ RSpec.describe Admin::EmailController do
 
   describe "#preview" do
     it "routes direct page loads for admins and hides the route from non-admins" do
-      ApiKeyScope.stubs(:authorized_user).returns(admin)
+      CurrentUser.stubs(:lookup_from_env).returns(admin)
       expect(Rails.application.routes.recognize_path("/admin/email/preview", method: :get)).to eq(
         controller: "admin/email",
         action: "preview",
       )
 
-      ApiKeyScope.stubs(:authorized_user).returns(user)
+      CurrentUser.stubs(:lookup_from_env).returns(user)
       expect {
         Rails.application.routes.recognize_path("/admin/email/preview", method: :get)
       }.to raise_error(ActionController::RoutingError)

@@ -8,7 +8,7 @@ class AdminConstraint
 
   def matches?(request)
     return false if @require_master && RailsMultisite::ConnectionManagement.current_db != "default"
-    current_user = ApiKeyScope.authorized_user(request.env)
+    current_user = CurrentUser.lookup_from_env(request.env)
     return false if @reject_api_keys && api_key?(request.env)
     current_user&.admin? && custom_admin_check(request)
   rescue Discourse::InvalidAccess, Discourse::ReadOnly

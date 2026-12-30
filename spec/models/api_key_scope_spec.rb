@@ -1,23 +1,6 @@
 # frozen_string_literal: true
 
 RSpec.describe ApiKeyScope do
-  describe ".authorized_user" do
-    it "checks the scopes of a key again when the request method changes" do
-      scope = ApiKeyScope.new(resource: "topics", action: "write")
-      key = Fabricate(:api_key, user: Fabricate(:admin), api_key_scopes: [scope]).key
-      env =
-        create_request_env(path: "/posts.json").merge(
-          "REQUEST_METHOD" => "POST",
-          "HTTP_API_KEY" => key,
-        )
-      ApiKeyScope.authorized_user(env)
-
-      env["REQUEST_METHOD"] = "GET"
-
-      expect { ApiKeyScope.authorized_user(env) }.to raise_error(Discourse::InvalidAccess)
-    end
-  end
-
   describe ".find_urls" do
     it "returns the URL and method for creating posts" do
       expect(ApiKeyScope.find_urls(actions: ["posts#create"], methods: [])).to contain_exactly(
