@@ -275,6 +275,12 @@ class Auth::DefaultCurrentUserProvider
 
     @env[BROWSER_LOGIN_ID] = @user_token.login_id if current_user && !api_key && !user_api_key
 
+    scoped_keys = [@scoped_api_key, user_api_key_obj].compact
+    if scoped_keys.any?
+      @env[SCOPED_KEY_USER_ENV] = [current_user, scoped_keys]
+      self.current_user(&)
+    end
+
     if current_user && !current_user.is_impersonating && should_update_last_seen?
       ip = request.ip
       user_id = current_user.id
@@ -291,11 +297,8 @@ class Auth::DefaultCurrentUserProvider
       end
     end
 
-    scoped_keys = [@scoped_api_key, user_api_key_obj].compact
-    return @env[CURRENT_USER_KEY] = current_user if scoped_keys.empty?
-
-    @env[SCOPED_KEY_USER_ENV] = [current_user, scoped_keys]
-    self.current_user(&)
+    @env[CURRENT_USER_KEY] = current_user if scoped_keys.empty?
+    current_user
   end
 
   def refresh_session(user, session, cookie_jar)
