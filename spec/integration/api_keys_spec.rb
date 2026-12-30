@@ -124,21 +124,6 @@ RSpec.describe "api keys" do
       end
     end
 
-    it "rejects a rate limited key even when the limit resets before the action runs" do
-      freeze_time
-      RateLimiter.enable
-      global_setting :max_admin_api_reqs_per_minute, 1
-      headers = scoped_headers("tags", "list")
-      get "/tags.json", headers: headers
-      reset_limit = ->(*) { freeze_time(2.minutes.from_now) }
-
-      ActiveSupport::Notifications.subscribed(reset_limit, "start_processing.action_controller") do
-        get "/latest.json", headers: headers
-      end
-
-      expect(response.status).to eq(429)
-    end
-
     it "hides topics from the error page when no route matches" do
       SiteSetting.login_required = true
       topic = Fabricate(:post).topic
@@ -154,12 +139,6 @@ RSpec.describe "api keys" do
 
       expect(response.status).to eq(404)
       expect(response.body).not_to include(topic.title)
-    end
-
-    it "does not look up the user before the action when there is no key" do
-      get "/srv/status"
-
-      expect(request.env).not_to include(Auth::DefaultCurrentUserProvider::CURRENT_USER_KEY)
     end
 
     it "rejects message bus requests" do

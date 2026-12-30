@@ -289,9 +289,6 @@ class Auth::DefaultCurrentUserProvider
 
     @env[AUTHENTICATED_KEYS_ENV] = [@api_key, user_api_key_obj].compact
     @env[CURRENT_USER_KEY] = current_user
-  rescue StandardError => error
-    @env[FAILED_LOOKUP_ENV] = error
-    raise
   end
 
   def refresh_session(user, session, cookie_jar)

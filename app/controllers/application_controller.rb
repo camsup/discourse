@@ -36,6 +36,7 @@ class ApplicationController < ActionController::Base
 
   around_action :ensure_dont_cache_page
   before_action :check_readonly_mode
+  before_action :enforce_api_key_scopes
   before_action :handle_theme
   before_action :set_current_user_for_logs
   before_action :set_mp_snapshot_fields
@@ -427,6 +428,10 @@ class ApplicationController < ActionController::Base
         Rails.logger.warn("Required plugin '#{plugin_name}' not found")
       end
     end
+  end
+
+  def enforce_api_key_scopes
+    ApiKeyAuthorization.enforce!(request.env)
   end
 
   def set_current_user_for_logs
