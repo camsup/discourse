@@ -431,7 +431,7 @@ class ApplicationController < ActionController::Base
   end
 
   def authorize_api_key
-    request.env[Auth::DefaultCurrentUserProvider::CURRENT_USER_KEY] = CurrentUser.lookup_from_env(
+    request.env[Auth::DefaultCurrentUserProvider::CURRENT_USER_KEY] = ApiKeyScope.authorized_user(
       request.env,
     )
   end

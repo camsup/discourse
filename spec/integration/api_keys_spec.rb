@@ -93,6 +93,12 @@ RSpec.describe "api keys" do
     expect(response.status).to eq(403)
   end
 
+  it "does not open Sidekiq with an API key" do
+    get "/sidekiq", headers: { HTTP_API_KEY: Fabricate(:api_key, user: Fabricate(:admin)).key }
+
+    expect(response.status).to eq(404)
+  end
+
   it "does not let an empty-named parameter satisfy a parameter restriction" do
     scope =
       ApiKeyScope.new(resource: "topics", action: "write", allowed_parameters: { topic_id: ["3"] })

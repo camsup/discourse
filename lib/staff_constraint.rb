@@ -2,7 +2,7 @@
 
 class StaffConstraint
   def matches?(request)
-    current_user = CurrentUser.lookup_from_env(request.env)
+    current_user = ApiKeyScope.authorized_user(request.env)
     current_user&.staff? && custom_staff_check(request)
   rescue Discourse::InvalidAccess, Discourse::ReadOnly
     false

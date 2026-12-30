@@ -43,7 +43,7 @@ def setup_message_bus_env(env)
 
     user = nil
     begin
-      user = CurrentUser.lookup_from_env(env)
+      user = ApiKeyScope.authorized_user(env)
     rescue Discourse::InvalidAccess => e
       # this is bad we need to remove the cookie
       if e.opts[:delete_cookie].present?

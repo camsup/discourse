@@ -784,7 +784,7 @@ RSpec.describe Auth::DefaultCurrentUserProvider do
 
     it "does not reveal the user of the key until its scopes are checked" do
       env = create_request_env(path: "/").merge("HTTP_USER_API_KEY" => api_key.key)
-      CurrentUser.lookup_from_env(env)
+      ApiKeyScope.authorized_user(env)
 
       expect { described_class.new(env).current_user }.to raise_error(Discourse::InvalidAccess)
     end
