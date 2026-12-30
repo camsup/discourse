@@ -6,7 +6,9 @@ module CurrentUser
   end
 
   def self.lookup_from_env(env)
-    Discourse.current_user_provider.new(env).current_user
+    user = Discourse.current_user_provider.new(env).current_user
+    raise Discourse::InvalidAccess if !ApiKeyAuthorization.permitted?(env)
+    user
   end
 
   # can be used to pretend current user does no exist, for CSRF attacks

@@ -36,10 +36,6 @@ class UserApiKey < ActiveRecord::Base
     @key.present?
   end
 
-  def ensure_allowed!(env)
-    raise Discourse::InvalidAccess.new if !allow?(env)
-  end
-
   def update_last_used(client_id)
     update_args = { last_used_at: Time.zone.now }
     if client_id.present? && client_id != client.client_id

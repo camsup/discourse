@@ -16,6 +16,19 @@ describe AdPlugin::HouseAdSettingsController do
       expect(response.status).to eq(404)
     end
 
+    it "is hidden from an admin API key outside its scopes" do
+      scope = ApiKeyScope.new(resource: "topics", action: "read")
+      key = Fabricate(:api_key, user: admin, api_key_scopes: [scope]).key
+
+      put "/admin/plugins/pluginad/house_settings/topic_list_top.json",
+          params: valid_params,
+          headers: {
+            HTTP_API_KEY: key,
+          }
+
+      expect(response.status).to eq(404)
+    end
+
     it "error if not staff" do
       sign_in(Fabricate(:user))
       put "/admin/plugins/pluginad/house_settings/topic_list_top.json", params: valid_params

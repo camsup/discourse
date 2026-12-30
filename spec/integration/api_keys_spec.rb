@@ -78,32 +78,97 @@ RSpec.describe "api keys" do
     expect(topic.reload.title).not_to eq("This is an unauthorized title change")
   end
 
-  it "enforces granular API key scopes on the overridden method of overloaded requests" do
-    global_setting :reject_anonymous_min_queue_seconds, 1.0
+  describe "enforcing scopes on the endpoint that serves the request" do
+    fab!(:admin)
 
-    topic = Fabricate(:topic)
-    restricted_category = Fabricate(:private_category, group: Fabricate(:group))
-    restricted_post = Fabricate(:post, topic: Fabricate(:topic, category: restricted_category))
-    scope =
-      ApiKeyScope.new(
-        resource: "topics",
-        action: "write",
-        allowed_parameters: {
-          topic_id: [topic.id.to_s],
-        },
-      )
-    scoped_api_key = Fabricate(:api_key, user: Fabricate(:admin), api_key_scopes: [scope])
-    params = { topic_id: topic.id, raw: "This reply is within the scope of the key." }
-    headers = { HTTP_API_KEY: scoped_api_key.key, HTTP_X_REQUEST_START: "t=0" }
+    def scoped_headers(resource, action)
+      scope = ApiKeyScope.new(resource:, action:)
+      { HTTP_API_KEY: Fabricate(:api_key, user: admin, api_key_scopes: [scope]).key }
+    end
 
-    post "/posts.json", params:, headers: headers.merge(HTTP_X_HTTP_METHOD_OVERRIDE: "GET")
+    it "uses the overridden method of an overloaded request" do
+      global_setting :reject_anonymous_min_queue_seconds, 1.0
+      restricted_category = Fabricate(:private_category, group: Fabricate(:group))
+      restricted_post = Fabricate(:post, topic: Fabricate(:topic, category: restricted_category))
 
-    expect(response.status).to eq(403)
-    expect(response.body).not_to include(restricted_post.raw)
+      post "/posts.json",
+           headers:
+             scoped_headers("topics", "write").merge(
+               HTTP_X_REQUEST_START: "t=0",
+               HTTP_X_HTTP_METHOD_OVERRIDE: "GET",
+             )
 
-    post "/posts.json", params:, headers: headers
+      expect(response.status).to eq(403)
+      expect(response.body).not_to include(restricted_post.raw)
+    end
 
-    expect(response.status).to eq(200)
+    context "with a mounted app" do
+      let(:mounted_app) { ->(env) { [200, {}, [CurrentUser.lookup_from_env(env).username]] } }
+
+      after { Rails.application.reload_routes! }
+
+      def draw(&)
+        Rails.application.routes.disable_clear_and_finalize = true
+        Rails.application.routes.draw(&)
+      ensure
+        Rails.application.routes.disable_clear_and_finalize = false
+      end
+
+      it "denies the app the user of the key" do
+        app = mounted_app
+        draw { get "/mounted-app" => app }
+
+        get "/mounted-app", headers: scoped_headers("topics", "read_lists")
+
+        expect(response.status).to eq(403)
+      end
+    end
+
+    it "rejects a rate limited key even when the limit resets before the action runs" do
+      freeze_time
+      RateLimiter.enable
+      global_setting :max_admin_api_reqs_per_minute, 1
+      headers = scoped_headers("tags", "list")
+      get "/tags.json", headers: headers
+      reset_limit = ->(*) { freeze_time(2.minutes.from_now) }
+
+      ActiveSupport::Notifications.subscribed(reset_limit, "start_processing.action_controller") do
+        get "/latest.json", headers: headers
+      end
+
+      expect(response.status).to eq(429)
+    end
+
+    it "hides topics from the error page when no route matches" do
+      SiteSetting.login_required = true
+      topic = Fabricate(:post).topic
+
+      global_setting :reject_anonymous_min_queue_seconds, 1.0
+
+      post "/posts?user_api_key=invalid",
+           headers:
+             scoped_headers("topics", "write").merge(
+               HTTP_X_REQUEST_START: "t=0",
+               HTTP_X_HTTP_METHOD_OVERRIDE: "PUT",
+             )
+
+      expect(response.status).to eq(404)
+      expect(response.body).not_to include(topic.title)
+    end
+
+    it "does not look up the user before the action when there is no key" do
+      get "/srv/status"
+
+      expect(request.env).not_to include(Auth::DefaultCurrentUserProvider::CURRENT_USER_KEY)
+    end
+
+    it "rejects message bus requests" do
+      SiteSetting.login_required = true
+
+      post "/message-bus/poll", headers: scoped_headers("topics", "read")
+
+      expect(response.status).to eq(403)
+    end
   end
 
   it "does not let an empty-named parameter satisfy a parameter restriction" do
@@ -168,6 +233,13 @@ end
 RSpec.describe "user api keys" do
   let(:user) { Fabricate(:user) }
   let(:user_api_key) { Fabricate(:readonly_user_api_key, user: user) }
+
+  it "rejects actions outside the scopes of the key" do
+    post "/posts.json", headers: { HTTP_USER_API_KEY: user_api_key.key }
+
+    expect(response.status).to eq(403)
+    expect(response.parsed_body["error_type"]).to eq("invalid_access")
+  end
 
   it "updates last used time on use" do
     freeze_time

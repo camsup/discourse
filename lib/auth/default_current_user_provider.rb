@@ -39,6 +39,7 @@ class Auth::DefaultCurrentUserProvider
   SCOPED_API_KEY_ENV = "_DISCOURSE_SCOPED_API"
   USER_API_KEY_ENV = "_DISCOURSE_USER_API"
   AUTHENTICATED_KEYS_ENV = "_DISCOURSE_AUTHENTICATED_KEYS"
+  FAILED_LOOKUP_ENV = "_DISCOURSE_FAILED_LOOKUP"
   TOKEN_COOKIE = ENV["DISCOURSE_TOKEN_COOKIE"] || "_t"
   PATH_INFO = "PATH_INFO"
   COOKIE_ATTEMPTS_PER_MIN = 10
@@ -149,10 +150,8 @@ class Auth::DefaultCurrentUserProvider
 
   # our current user, return nil if none is found
   def current_user
-    if @env.key?(CURRENT_USER_KEY)
-      ensure_scopes_allow_request!
-      return @env[CURRENT_USER_KEY]
-    end
+    return @env[CURRENT_USER_KEY] if @env.key?(CURRENT_USER_KEY)
+    raise @env[FAILED_LOOKUP_ENV] if @env[FAILED_LOOKUP_ENV]
 
     @env.delete(BROWSER_LOGIN_ID)
 
@@ -256,8 +255,6 @@ class Auth::DefaultCurrentUserProvider
         @env[HTML_LAYOUT_DISALLOWED_ENV] = true
       end
 
-      user_api_key_obj.ensure_allowed!(@env)
-
       current_user = user_api_key_obj.user
       raise Discourse::InvalidAccess if current_user.suspended? || !current_user.active
 
@@ -290,8 +287,11 @@ class Auth::DefaultCurrentUserProvider
       end
     end
 
-    @env[AUTHENTICATED_KEYS_ENV] = [@api_key, user_api_key_obj]
+    @env[AUTHENTICATED_KEYS_ENV] = [@api_key, user_api_key_obj].compact
     @env[CURRENT_USER_KEY] = current_user
+  rescue StandardError => error
+    @env[FAILED_LOOKUP_ENV] = error
+    raise
   end
 
   def refresh_session(user, session, cookie_jar)
@@ -521,7 +521,7 @@ class Auth::DefaultCurrentUserProvider
         @env[HTML_LAYOUT_DISALLOWED_ENV] = true
       end
 
-      return nil if !api_key.request_allowed?(@env)
+      return nil if !api_key.ip_allowed?(@env)
 
       @api_key = api_key
       @env[SCOPED_API_KEY_ENV] = scopes.present?
@@ -567,14 +567,6 @@ class Auth::DefaultCurrentUserProvider
   # so we need to add some exceptions
   def api_parameter_allowed?
     parameter_api_patterns.any? { |p| p.match?(env: @env) }
-  end
-
-  def ensure_scopes_allow_request!
-    api_key, user_api_key = @env[AUTHENTICATED_KEYS_ENV]
-
-    @env.delete(RouteMatcher::PATH_PARAMETERS)
-    raise Discourse::InvalidAccess if api_key && !api_key.scopes_allow?(@env)
-    user_api_key&.ensure_allowed!(@env)
   end
 
   def header_api_key?
