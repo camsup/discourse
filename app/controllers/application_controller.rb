@@ -391,6 +391,7 @@ class ApplicationController < ActionController::Base
     else
       begin
         # 404 pages won't have the session and theme_keys without these:
+        check_api_key_scopes
         current_user
         handle_theme
       rescue Discourse::InvalidAccess

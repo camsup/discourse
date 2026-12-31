@@ -97,10 +97,23 @@ RSpec.describe "api keys" do
       SiteSetting.login_required = true
       topic = Fabricate(:post).topic
 
-      post "/posts", headers: headers.merge(HTTP_X_HTTP_METHOD_OVERRIDE: "PUT")
+      post "/posts.json?controller=topics&action=show",
+           headers: headers.merge(HTTP_X_HTTP_METHOD_OVERRIDE: "PUT")
 
       expect(response.status).to eq(404)
       expect(response.body).not_to include(topic.title)
+    end
+
+    it "does not preview a hidden theme on the error page when no route matches" do
+      theme = Fabricate(:theme, user_selectable: false)
+      theme.set_field(target: :common, name: "head_tag", value: "<meta name='hidden-theme'>")
+      theme.save!
+
+      post "/posts?preview_theme_id=#{theme.id}",
+           headers: headers.merge(HTTP_X_HTTP_METHOD_OVERRIDE: "PUT")
+
+      expect(response.status).to eq(404)
+      expect(response.body).not_to include("hidden-theme")
     end
   end
 
