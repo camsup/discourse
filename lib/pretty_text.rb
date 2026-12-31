@@ -25,6 +25,8 @@ module PrettyText
   VIMEO_PLAYER_PATH = %r{\A/video/(?<id>\d+)/?\z}
   VIMEO_UNLISTED_HASH = /\A[a-zA-Z0-9]+\z/
 
+  V8_CALLS_PER_GC = Rails.env.test? ? 256 : 16
+
   @mutex = Mutex.new
   @ctx_init = Mutex.new
 
@@ -766,14 +768,12 @@ module PrettyText
     rval = nil
     @mutex.synchronize do
       rval = yield
-      collect = GlobalSetting.mini_racer_single_threaded
-      if collect && Rails.env.test?
-        # Amortize explicit collections in test runs; automatic GC still runs between notifications.
+      if GlobalSetting.mini_racer_single_threaded
+        # Amortize explicit collections; automatic GC still runs between notifications.
         @v8_calls_since_gc ||= 0
-        collect = @v8_calls_since_gc.zero?
-        @v8_calls_since_gc = (@v8_calls_since_gc + 1) % 256
+        v8.low_memory_notification if @v8_calls_since_gc.zero?
+        @v8_calls_since_gc = (@v8_calls_since_gc + 1) % V8_CALLS_PER_GC
       end
-      v8.low_memory_notification if collect
     end
     rval
   end
