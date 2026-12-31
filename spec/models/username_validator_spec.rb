@@ -479,4 +479,18 @@ RSpec.describe UsernameValidator do
       expect(validator.valid_format?).to eq(true)
     end
   end
+
+  describe ".clashing_with_existing_route?" do
+    it "returns true when a username clashes with an existing route" do
+      expect(UsernameValidator.clashing_with_existing_route?("check_username")).to eq(true)
+    end
+
+    it "returns false when the raw username exceeds MAX_RAW_CHARS" do
+      expect(
+        UsernameValidator.clashing_with_existing_route?(
+          "a" * (UsernameValidator::MAX_RAW_CHARS + 1),
+        ),
+      ).to eq(false)
+    end
+  end
 end
