@@ -1,7 +1,12 @@
 # frozen_string_literal: true
 
+require "digest"
+
 # A redis backed rate limiter.
 class RateLimiter
+  MAX_TYPE_BYTES = 128
+  private_constant :MAX_TYPE_BYTES
+
   attr_reader :max, :secs, :user, :key, :error_code
 
   def self.key_prefix
@@ -32,7 +37,13 @@ class RateLimiter
   end
 
   def build_key(type)
-    "#{RateLimiter.key_prefix}:#{@user && @user.id}:#{type}"
+    type_str = type.to_s
+
+    if type_str.bytesize > MAX_TYPE_BYTES
+      "#{RateLimiter.key_prefix}sha256:#{@user && @user.id}:#{Digest::SHA256.hexdigest(type_str)}"
+    else
+      "#{RateLimiter.key_prefix}:#{@user && @user.id}:#{type_str}"
+    end
   end
 
   def initialize(

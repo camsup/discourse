@@ -152,6 +152,35 @@ RSpec.describe Users::DiscourseIdController do
         post "/auth/discourse_id/revoke.json", params: { signature:, identifier:, timestamp: }
         expect(response.status).to eq(429)
       end
+
+      it "bounds the rate limiter key for oversized identifiers and still rate limits" do
+        SiteSetting.enable_discourse_id = false
+        identifier = "attack-#{"a" * 200_000}"
+
+        5.times do
+          post "/auth/discourse_id/revoke.json",
+               params: {
+                 signature: "invalid",
+                 identifier:,
+                 timestamp: Time.now.to_i,
+               },
+               as: :json
+          expect(response.status).to eq(400)
+        end
+
+        post "/auth/discourse_id/revoke.json",
+             params: {
+               signature: "invalid",
+               identifier:,
+               timestamp: Time.now.to_i,
+             },
+             as: :json
+        expect(response.status).to eq(429)
+
+        keys = Discourse.redis.without_namespace.keys("*#{RateLimiter.key_prefix}*")
+        expect(keys).to be_present
+        expect(keys.sum(&:bytesize)).to be < 500
+      end
     end
   end
 end

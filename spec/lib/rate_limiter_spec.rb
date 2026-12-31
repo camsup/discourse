@@ -224,5 +224,65 @@ RSpec.describe RateLimiter do
         end
       end
     end
+
+    describe "#build_key" do
+      fab!(:other_user, :user)
+
+      it "keeps keys up to 128 bytes in the standard format" do
+        type = "a" * 128
+        limiter = RateLimiter.new(user, type, 2, 60)
+
+        expect(limiter.key).to eq("#{RateLimiter.key_prefix}:#{user.id}:#{type}")
+      end
+
+      it "hashes types exceeding 128 bytes into bounded distinct keys" do
+        prefix = "a" * 128
+        limiter_a = RateLimiter.new(user, "#{prefix}1", 1, 60)
+        limiter_b = RateLimiter.new(user, "#{prefix}2", 1, 60)
+        other_user_limiter = RateLimiter.new(other_user, "#{prefix}1", 1, 60)
+        anonymous_limiter = RateLimiter.new(nil, "#{prefix}1", 1, 60)
+
+        expect(limiter_a.key).to eq(
+          "#{RateLimiter.key_prefix}sha256:#{user.id}:#{Digest::SHA256.hexdigest("#{prefix}1")}",
+        )
+        expect(limiter_a.key).not_to eq(limiter_b.key)
+        expect(limiter_a.key).not_to eq(other_user_limiter.key)
+        expect(limiter_a.key).not_to eq(anonymous_limiter.key)
+
+        limiter_a.performed!
+        expect { limiter_a.performed! }.to raise_error(RateLimiter::LimitExceeded)
+        expect { limiter_b.performed! }.not_to raise_error
+        expect { other_user_limiter.performed! }.not_to raise_error
+      end
+
+      it "hashes multibyte types whose byte size exceeds 128 bytes" do
+        multibyte_type = "🔥" * 33
+        limiter = RateLimiter.new(user, multibyte_type, 2, 60)
+
+        expect(multibyte_type.length).to be < 128
+        expect(multibyte_type.bytesize).to be > 128
+        expect(limiter.key).to start_with("#{RateLimiter.key_prefix}sha256:#{user.id}:")
+        expect(limiter.key.bytesize).to be < 128
+      end
+
+      it "does not collide hashed keys with ordinary keys starting with sha256:" do
+        oversized_type = "a" * 200
+        digest = Digest::SHA256.hexdigest(oversized_type)
+        oversized_limiter = RateLimiter.new(nil, oversized_type, 2, 60)
+        ordinary_limiter = RateLimiter.new(nil, "sha256:#{digest}", 2, 60)
+
+        expect(oversized_limiter.key).not_to eq(ordinary_limiter.key)
+      end
+
+      it "clears oversized global rate limiter keys with clear_all_global!" do
+        limiter = RateLimiter.new(nil, "g" * 200, 1, 60, global: true)
+        limiter.performed!
+        expect(limiter.can_perform?).to eq(false)
+
+        RateLimiter.clear_all_global!
+
+        expect(limiter.can_perform?).to eq(true)
+      end
+    end
   end
 end
