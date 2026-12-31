@@ -8,16 +8,12 @@ class AdminConstraint
 
   def matches?(request)
     return false if @require_master && RailsMultisite::ConnectionManagement.current_db != "default"
+    provider = Discourse.current_user_provider.new(request.env)
+    return false if @reject_api_keys && (provider.is_api? || provider.is_user_api?)
     current_user = CurrentUser.lookup_from_env(request.env)
-    return false if @reject_api_keys && api_key?(request.env)
     current_user&.admin? && custom_admin_check(request)
   rescue Discourse::InvalidAccess, Discourse::ReadOnly
     false
-  end
-
-  def api_key?(env)
-    provider = Auth::DefaultCurrentUserProvider
-    env.values_at(provider::API_KEY_ENV, provider::USER_API_KEY_ENV).any?
   end
 
   # Extensibility point: plugins can overwrite this to add additional checks

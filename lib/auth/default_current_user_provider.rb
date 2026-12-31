@@ -38,7 +38,6 @@ class Auth::DefaultCurrentUserProvider
   API_KEY_ENV = "_DISCOURSE_API"
   SCOPED_API_KEY_ENV = "_DISCOURSE_SCOPED_API"
   USER_API_KEY_ENV = "_DISCOURSE_USER_API"
-  SCOPED_KEY_USER_ENV = "_DISCOURSE_SCOPED_KEY_USER"
   TOKEN_COOKIE = ENV["DISCOURSE_TOKEN_COOKIE"] || "_t"
   PATH_INFO = "PATH_INFO"
   COOKIE_ATTEMPTS_PER_MIN = 10
@@ -148,14 +147,8 @@ class Auth::DefaultCurrentUserProvider
   end
 
   # our current user, return nil if none is found
-  def current_user(&)
+  def current_user
     return @env[CURRENT_USER_KEY] if @env.key?(CURRENT_USER_KEY)
-
-    if @env.key?(SCOPED_KEY_USER_ENV)
-      user, scoped_keys = @env[SCOPED_KEY_USER_ENV]
-      raise Discourse::InvalidAccess if !block_given? || !scoped_keys.all?(&)
-      return user
-    end
 
     @env.delete(BROWSER_LOGIN_ID)
 
@@ -259,12 +252,14 @@ class Auth::DefaultCurrentUserProvider
         @env[HTML_LAYOUT_DISALLOWED_ENV] = true
       end
 
+      user_api_key_obj.ensure_allowed!(@env)
+
       current_user = user_api_key_obj.user
       raise Discourse::InvalidAccess if current_user.suspended? || !current_user.active
 
       user_api_key_obj.update_last_used(@env[USER_API_CLIENT_ID]) if can_write?
 
-      @env[USER_API_KEY_ENV] = true
+      @env[USER_API_KEY_ENV] = user_api_key_obj
     end
 
     # keep this rule here as a safeguard
@@ -274,12 +269,6 @@ class Auth::DefaultCurrentUserProvider
     current_user = BotRoleGrant.enforce_for_request!(current_user)
 
     @env[BROWSER_LOGIN_ID] = @user_token.login_id if current_user && !api_key && !user_api_key
-
-    scoped_keys = [@scoped_api_key, user_api_key_obj].compact
-    if scoped_keys.any?
-      @env[SCOPED_KEY_USER_ENV] = [current_user, scoped_keys]
-      self.current_user(&)
-    end
 
     if current_user && !current_user.is_impersonating && should_update_last_seen?
       ip = request.ip
@@ -297,8 +286,7 @@ class Auth::DefaultCurrentUserProvider
       end
     end
 
-    @env[CURRENT_USER_KEY] = current_user if scoped_keys.empty?
-    current_user
+    @env[CURRENT_USER_KEY] = current_user
   end
 
   def refresh_session(user, session, cookie_jar)
@@ -528,10 +516,9 @@ class Auth::DefaultCurrentUserProvider
         @env[HTML_LAYOUT_DISALLOWED_ENV] = true
       end
 
-      return nil if scopes.blank? && !api_key.request_allowed?(@env)
+      return nil if !api_key.request_allowed?(@env)
 
-      @scoped_api_key = api_key if scopes.present?
-      @env[SCOPED_API_KEY_ENV] = scopes.present?
+      @env[SCOPED_API_KEY_ENV] = api_key if scopes.present?
 
       user =
         if api_key.user

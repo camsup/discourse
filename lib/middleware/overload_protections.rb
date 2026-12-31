@@ -33,7 +33,7 @@ module Middleware
     def authenticated_api_request?(env)
       return false unless api_credentials_present?(env)
 
-      CurrentUser.lookup_from_env(env)
+      Discourse.current_user_provider.new(env).current_user
       env[Auth::DefaultCurrentUserProvider::API_KEY_ENV].present? ||
         env[Auth::DefaultCurrentUserProvider::USER_API_KEY_ENV].present?
     rescue Discourse::InvalidAccess, RateLimiter::LimitExceeded

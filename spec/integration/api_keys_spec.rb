@@ -78,19 +78,30 @@ RSpec.describe "api keys" do
     expect(topic.reload.title).not_to eq("This is an unauthorized title change")
   end
 
-  it "checks scopes against the overridden method of an overloaded request" do
-    global_setting :reject_anonymous_min_queue_seconds, 1.0
-    scope = ApiKeyScope.new(resource: "topics", action: "write")
-    key = Fabricate(:api_key, user: Fabricate(:admin), api_key_scopes: [scope]).key
+  context "when the method of an overloaded request is overridden" do
+    let(:headers) do
+      scope = ApiKeyScope.new(resource: "topics", action: "write")
+      key = Fabricate(:api_key, user: Fabricate(:admin), api_key_scopes: [scope]).key
+      { HTTP_API_KEY: key, HTTP_X_REQUEST_START: "t=0" }
+    end
 
-    post "/posts.json",
-         headers: {
-           HTTP_API_KEY: key,
-           HTTP_X_REQUEST_START: "t=0",
-           HTTP_X_HTTP_METHOD_OVERRIDE: "GET",
-         }
+    before { global_setting :reject_anonymous_min_queue_seconds, 1.0 }
 
-    expect(response.status).to eq(403)
+    it "checks scopes against the action that serves the request" do
+      post "/posts.json", headers: headers.merge(HTTP_X_HTTP_METHOD_OVERRIDE: "GET")
+
+      expect(response.status).to eq(403)
+    end
+
+    it "hides topics from the error page when no route matches" do
+      SiteSetting.login_required = true
+      topic = Fabricate(:post).topic
+
+      post "/posts", headers: headers.merge(HTTP_X_HTTP_METHOD_OVERRIDE: "PUT")
+
+      expect(response.status).to eq(404)
+      expect(response.body).not_to include(topic.title)
+    end
   end
 
   it "does not open Sidekiq with an API key" do
@@ -161,13 +172,6 @@ end
 RSpec.describe "user api keys" do
   let(:user) { Fabricate(:user) }
   let(:user_api_key) { Fabricate(:readonly_user_api_key, user: user) }
-
-  it "rejects actions outside the scopes of the key" do
-    post "/posts.json", headers: { HTTP_USER_API_KEY: user_api_key.key }
-
-    expect(response.status).to eq(403)
-    expect(response.parsed_body["error_type"]).to eq("invalid_access")
-  end
 
   it "updates last used time on use" do
     freeze_time
